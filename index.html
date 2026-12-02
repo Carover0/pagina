@@ -11,10 +11,14 @@
 
         :root {
             --violet: #4f46e5;
-            --violet-soft: #818cf8;
-            --green: #31db72;
-            --red: #ff756f;
-            --gold: #ffb530;
+            --violet-soft: #4f46e5;
+            --teal: #009393;
+            --teal-soft: #009393;
+            --gold: #f7931a;
+            --gold-soft: #f7931a;
+            --red: #9b1c2e;
+            --red-soft: #9b1c2e;
+            --green: #078759;
         }
 
         body {
@@ -41,26 +45,32 @@
             padding: 20px 28px;
         }
 
-        .header {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px 20px;
-            padding: 16px 24px;
-            background: rgba(255, 255, 255, 0.02);
-            border-radius: 14px;
+        .hero-banner {
+            width: 100%;
+            height: 150px;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
             border: 1px solid rgba(79, 70, 229, 0.2);
-            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4), 0 0 60px rgba(79, 70, 229, 0.08);
+            flex-shrink: 0;
         }
 
-        .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
-        .brand .logo-text { color: var(--violet-soft); font-size: 23px; letter-spacing: 2px; text-shadow: 0 0 30px rgba(79, 70, 229, 0.15); }
-        .brand .logo-text small { font-size: 13px; color: #6a6255; font-weight: 300; }
+        .hero-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 25%;
+            display: block;
+        }
 
-        .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; font-size: 13px; min-width: 0; }
-        .nav-links a { color: #6a6255; text-decoration: none; transition: all 0.25s; padding: 4px 0; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; }
-        .nav-links a:hover { color: var(--violet-soft); border-bottom-color: var(--violet-soft); }
+        .hero-banner::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(10,8,12,0.05) 0%, rgba(10,8,12,0.45) 60%, rgba(10,8,12,0.95) 100%);
+            pointer-events: none;
+        }
 
         .modal-overlay {
             display: none;
@@ -126,7 +136,7 @@
         .modal-body .feature-list { list-style: none; padding: 0; margin: 8px 0; }
         .modal-body .feature-list li { color: #b0a897; font-size: 13px; line-height: 1.6; padding: 4px 0; border-bottom: 1px solid rgba(79, 70, 229, 0.04); }
         .modal-body .feature-list li:last-child { border-bottom: none; }
-        .modal-body .feature-list .check { color: var(--violet-soft); margin-right: 6px; }
+        .modal-body .feature-list .check { color: var(--teal); margin-right: 6px; }
         .modal-body .feature-list .chain { color: #5a5348; font-size: 12px; }
 
         .modal-body .divider { border-top: 1px solid rgba(79, 70, 229, 0.06); margin: 12px 0; padding-top: 12px; }
@@ -204,6 +214,31 @@
         .card-title { color: var(--violet-soft); font-size: 18px; letter-spacing: 1px; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid rgba(79, 70, 229, 0.06); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
         .card-title .count { color: #4a443a; font-size: 13px; font-weight: 300; margin-left: auto; }
 
+        .card-title .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 4px 14px;
+            font-size: 12px;
+            margin-left: auto;
+            margin-right: 12px;
+        }
+
+        .card-title .nav-links a {
+            color: #6a6255;
+            text-decoration: none;
+            padding: 2px 0;
+            border-bottom: 2px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .card-title .nav-links a:hover {
+            color: var(--violet-soft);
+            border-bottom-color: var(--violet-soft);
+        }
+
         .node-item { display: flex; align-items: center; gap: 12px; padding: 7px 0; border-bottom: 1px solid rgba(79, 70, 229, 0.03); min-width: 0; }
         .node-item:last-child { border-bottom: none; }
         .node-item .coin-icon { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
@@ -214,28 +249,54 @@
         .node-item .node-name a:hover { color: var(--violet-soft); }
         .node-item .status { font-size: 11px; padding: 2px 12px; border-radius: 12px; border: 1px solid transparent; }
         .node-item .status.online { color: var(--green); border-color: rgba(49, 219, 114, 0.15); background: rgba(49, 219, 114, 0.05); }
-        .node-item .status.offline { color: var(--red); border-color: rgba(255, 117, 111, 0.15); background: rgba(255, 117, 111, 0.05); }
+        .node-item .status.offline { color: var(--red-soft); border-color: rgba(155, 28, 46, 0.25); background: rgba(155, 28, 46, 0.08); }
         .node-item .node-stats { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 12px; color: #5a5348; margin-top: 2px; min-width: 0; }
         .node-item .node-stats span { color: #8a8275; }
         .node-item .node-stats .val { color: #f5ede4; }
-	.node-item .service-badge {
-	    font-size: 10px;
-	    padding: 1px 8px;
-	}
+        .node-item .service-badge { font-size: 10px; padding: 1px 8px; }
+
+        .node-item .node-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 4px 12px;
+            font-size: 12px;
+            margin-top: 5px;
+            padding-left: 0;
+        }
+        .node-item .node-links a {
+            color: #5a5348;
+            text-decoration: none;
+            padding: 1px 0;
+            border-bottom: 1px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
+            white-space: nowrap;
+        }
+        .node-item .node-links a:hover {
+            color: var(--violet-soft);
+            border-bottom-color: var(--violet-soft);
+        }
+        .node-item .node-links .bullet {
+            color: var(--teal);
+            font-size: 12px;
+            opacity: 0.99;
+            line-height: 1;
+            margin-right: -4px;
+        }
 
         .vps-item { display: flex; align-items: center; gap: 12px; padding: 5px 0; min-width: 0; }
         .vps-item .label { color: #6a6255; font-size: 13px; min-width: 60px; }
         .vps-item .bar-track { flex: 1; height: 7px; background: rgba(255, 255, 255, 0.05); border-radius: 10px; overflow: hidden; min-width: 60px; }
         .vps-item .bar-fill { height: 100%; border-radius: 10px; transition: width 1s ease; background: linear-gradient(90deg, var(--violet), var(--violet-soft)); }
-        .vps-item .bar-fill.orange { background: linear-gradient(90deg, var(--gold), #ffd170); }
+        .vps-item .bar-fill.orange { background: linear-gradient(90deg, var(--gold), var(--gold-soft)); }
         .vps-item .bar-fill.green { background: linear-gradient(90deg, var(--green), #5ae89a); }
-        .vps-item .bar-fill.red { background: linear-gradient(90deg, var(--red), #ff9a94); }
+        .vps-item .bar-fill.red { background: linear-gradient(90deg, var(--red), var(--red-soft)); }
         .vps-item .percent { color: #8a8275; font-size: 13px; min-width: 40px; text-align: right; }
         .vps-info { font-size: 13px; color: #5a5348; padding: 3px 0; }
         .vps-info .val { color: #b0a897; }
         .vps-status-text { font-size: 13px; padding: 3px 0; }
         .vps-status-text.online { color: var(--green); }
-        .vps-status-text.offline { color: var(--red); }
+        .vps-status-text.offline { color: var(--red-soft); }
 
         .reactor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
         .reactor-item { background: rgba(255, 255, 255, 0.02); border-radius: 10px; padding: 16px 18px; border: 1px solid rgba(79, 70, 229, 0.04); min-width: 0; }
@@ -243,15 +304,35 @@
         .reactor-title { display: flex; align-items: center; gap: 10px; color: var(--violet-soft); font-size: 14px; margin-bottom: 10px; min-width: 0; flex-wrap: wrap; }
         .reactor-title .status { margin-left: auto; font-size: 12px; }
         .reactor-title .status.online { color: var(--green); }
-        .reactor-title .status.offline { color: var(--red); }
+        .reactor-title .status.offline { color: var(--red-soft); }
         .reactor-title .status.waiting { color: var(--gold); }
 
         .metric-name { display: block; color: #6a6255; font-size: 12px; margin-bottom: 4px; }
         .bar-line { display: flex; align-items: center; gap: 9px; min-width: 0; }
-        .bar-line .bar { display: flex; flex: 1; gap: 3px; min-width: 60px; }
-        .bar-line .bar i { display: block; flex: 1 1 0; min-width: 4px; height: 13px; border: 1px solid rgba(79, 70, 229, 0.15); background: rgba(79, 70, 229, 0.05); border-radius: 2px; max-width: 21px; }
-        .bar-line .bar i.on { background: var(--violet); box-shadow: 0 0 8px rgba(79, 70, 229, 0.3); border-color: var(--violet); }
-        .bar-line .bar i.on.bw { background: var(--violet-soft); box-shadow: 0 0 8px rgba(129, 140, 248, 0.3); border-color: var(--violet-soft); }
+        .bar-line .progress-bar-bg {
+            flex: 1;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            min-width: 60px;
+        }
+        .bar-line .progress-bar-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        .bar-line .progress-bar-fill.energy {
+            background: linear-gradient(90deg, var(--red), var(--red-soft));
+            box-shadow: 0 0 12px rgba(155, 28, 46, 0.5);
+        }
+        .bar-line .progress-bar-fill.bandwidth {
+            background: linear-gradient(90deg, var(--teal), var(--teal-soft));
+            box-shadow: 0 0 12px rgba(0, 147, 147, 0.5);
+        }
         .bar-line .percent { min-width: 38px; font-size: 12px; color: #8a8275; }
         .reactor-info { font-size: 12px; color: #8a8275; margin-top: 3px; }
         .reactor-detail { font-size: 11px; color: #5a5348; margin-top: 2px; }
@@ -263,7 +344,7 @@
         .footer { padding-top: 14px; border-top: 1px solid rgba(79, 70, 229, 0.06); font-size: 12px; color: #4a443a; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
         .footer a { color: #6a6255; text-decoration: none; transition: color 0.2s; cursor: pointer; }
         .footer a:hover { color: var(--violet-soft); }
-        .footer .heart { color: var(--violet-soft); }
+        .footer .heart { color: var(--gold); }
 
         .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(80px); background: rgba(79, 70, 229, 0.08); backdrop-filter: blur(12px); color: #f5ede4; padding: 10px 32px; border-radius: 40px; border: 1px solid rgba(79, 70, 229, 0.12); font-family: 'Lucida Console', monospace; font-size: 13px; opacity: 0; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); pointer-events: none; z-index: 1000; letter-spacing: 0.3px; box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3); max-width: calc(100vw - 40px); text-align: center; }
         .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -274,6 +355,30 @@
         .firo-modal-stats .stat-item .value { color: #f5ede4; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; }
         .firo-modal-stats .stat-item .value.green { color: var(--green); }
 
+        #modal-firo2 .layout-with-image { gap: 28px; }
+        #modal-firo2 .layout-image { width: 220px; max-width: 220px; }
+        #modal-firo2 .layout-image img { max-height: 520px; object-fit: contain; filter: drop-shadow(0 0 20px rgba(79, 70, 229, 0.35)); }
+        .modal.modal-firo2 { max-width: 980px; }
+
+        .firo2-layout { display: flex; flex-direction: row; gap: 32px; align-items: stretch; }
+        .firo2-image { flex: 0 0 240px; width: 240px; display: flex; align-items: center; justify-content: center; }
+        .firo2-image img { width: 100%; height: auto; max-height: 520px; object-fit: contain; opacity: 0.95; filter: drop-shadow(0 0 24px rgba(79, 70, 229, 0.35)); transition: transform 0.3s ease; }
+        .firo2-image img:hover { transform: scale(1.03); }
+        .firo2-content { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+        .firo2-content .firo-modal-stats { grid-template-columns: 1fr; gap: 0; margin: 10px 0; }
+        .firo2-content .firo-modal-stats .stat-item { padding: 6px 0; }
+
+        #modal-about .modal,
+        #modal-firo2 .modal,
+        #modal-info .modal,
+        #modal-donate .modal {
+            border: 3px solid rgba(129, 140, 248, 0.35);
+            box-shadow:
+                0 0 22px rgba(79, 70, 229, 0.25),
+                0 0 42px rgba(79, 70, 229, 0.12),
+                inset 0 0 28px rgba(79, 70, 229, 0.05);
+        }
+
         @media (max-width: 1024px) {
             .card-grid { grid-template-columns: 1fr; }
             .reactor-grid { grid-template-columns: 1fr; }
@@ -281,11 +386,10 @@
 
         @media (max-width: 768px) {
             .app { padding: 12px 14px; gap: 12px; }
-            .header { flex-direction: column; align-items: stretch; gap: 10px; padding: 14px 18px; }
-            .brand .logo-text { font-size: 19px; }
-            .nav-links { font-size: 12px; gap: 2px 14px; }
+            .hero-banner { height: 220px; border-radius: 12px; }
             .card { padding: 18px 16px; }
             .card-title { font-size: 16px; }
+            .card-title .nav-links { margin-left: 0; margin-right: 0; font-size: 11px; }
             .modal { padding: 24px 20px; margin: 10px; }
             .modal-title { font-size: 17px; }
             .donation-addr { padding: 4px 8px; gap: 4px 8px; }
@@ -302,15 +406,18 @@
             .donate-addresses { width: 100%; order: 1; }
             .donate-image-side { width: 100%; margin-top: 10px; justify-content: center; order: 2; }
             .donate-image-side img { max-width: 200px; max-height: 300px; }
+            .firo2-layout { flex-direction: column-reverse; gap: 18px; }
+            .firo2-image { flex: 0 0 auto; width: 100%; max-width: 220px; margin: 0 auto; }
+            .firo2-image img { max-height: 280px; }
+            .firo2-content .firo-modal-stats { grid-template-columns: 1fr; }
         }
 
         @media (max-width: 480px) {
             .app { padding: 8px 10px; gap: 10px; }
-            .header { padding: 10px 14px; }
-            .brand .logo-text { font-size: 16px; }
-            .brand .logo-text small { font-size: 11px; }
+            .hero-banner { height: 160px; border-radius: 10px; }
             .card { padding: 14px 12px; border-radius: 10px; }
             .card-title { font-size: 14px; margin-bottom: 12px; padding-bottom: 8px; }
+            .card-title .nav-links { font-size: 10px; gap: 2px 10px; }
             .node-item { padding: 5px 0; gap: 8px; }
             .node-item .coin-icon { width: 28px; height: 28px; }
             .node-item .node-name a { font-size: 13px; }
@@ -328,7 +435,7 @@
             .donation-addr .copy-hint { font-size: 10px; }
             .reactor-item { padding: 10px 12px; }
             .reactor-title { font-size: 13px; }
-            .bar-line .bar i { height: 10px; }
+            .bar-line .progress-bar-bg { height: 7px; }
             .bar-line .percent { font-size: 11px; min-width: 30px; }
             .reactor-info { font-size: 11px; }
             .reactor-footer { font-size: 11px; }
@@ -339,155 +446,17 @@
         @media (min-width: 1920px) {
             .app { max-width: 1600px; padding: 24px 40px; }
             .card-grid { gap: 24px; }
+            .hero-banner { height: 420px; }
         }
-        .node-item .node-links {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 4px 12px;
-            font-size: 12px;
-            margin-top: 5px;
-            padding-left: 0;
-        }
-
-        .node-item .node-links a {
-            color: #5a5348;
-            text-decoration: none;
-            padding: 1px 0;
-            border-bottom: 1px solid transparent;
-            transition: color 0.2s, border-color 0.2s;
-            white-space: nowrap;
-        }
-
-        .node-item .node-links a:hover {
-            color: var(--violet-soft);
-            border-bottom-color: var(--violet-soft);
-        }
-        .node-item .node-links .bullet {
-            color: var(--white);
-            font-size: 12px;
-            opacity: 0.99;
-            line-height: 1;
-            margin-right: -4px;
-        }
-
-        #modal-firo2 .layout-with-image {
-            gap: 28px;
-        }
-
-        #modal-firo2 .layout-image {
-            width: 220px;
-            max-width: 220px;
-        }
-
-        #modal-firo2 .layout-image img {
-            max-height: 520px;
-            object-fit: contain;
-            filter: drop-shadow(0 0 20px rgba(79, 70, 229, 0.35));
-        }
-
-        .modal.modal-firo2 {
-            max-width: 980px;
-        }
-
-        .firo2-layout {
-            display: flex;
-            flex-direction: row;
-            gap: 32px;
-            align-items: stretch;
-        }
-
-        .firo2-image {
-            flex: 0 0 240px;
-            width: 240px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .firo2-image img {
-            width: 100%;
-            height: auto;
-            max-height: 520px;
-            object-fit: contain;
-            opacity: 0.95;
-            filter: drop-shadow(0 0 24px rgba(79, 70, 229, 0.35));
-            transition: transform 0.3s ease;
-        }
-
-        .firo2-image img:hover {
-            transform: scale(1.03);
-        }
-
-        .firo2-content {
-            flex: 1;
-            min-width: 0;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .firo2-content .firo-modal-stats {
-            grid-template-columns: 1fr;
-            gap: 0;
-            margin: 10px 0;
-        }
-
-        .firo2-content .firo-modal-stats .stat-item {
-            padding: 6px 0;
-        }
-
-        @media (max-width: 768px) {
-            .firo2-layout {
-                flex-direction: column-reverse;
-                gap: 18px;
-            }
-
-            .firo2-image {
-                flex: 0 0 auto;
-                width: 100%;
-                max-width: 220px;
-                margin: 0 auto;
-            }
-
-            .firo2-image img {
-                max-height: 280px;
-            }
-
-            .firo2-content .firo-modal-stats {
-                grid-template-columns: 1fr;
-            }
-        }
-
-#modal-about .modal,
-#modal-firo2 .modal,
-#modal-info .modal,
-#modal-donate .modal {
-    border: 3px solid rgba(129, 140, 248, 0.35);
-    box-shadow:
-        0 0 22px rgba(79, 70, 229, 0.25),
-        0 0 42px rgba(79, 70, 229, 0.12),
-        inset 0 0 28px rgba(79, 70, 229, 0.05);
-}
-
     </style>
 </head>
 <body>
 
     <div class="app">
 
-        <header class="header">
-            <div class="brand">
-                <img src="assets/index.png" alt="logo" style="width:clamp(40px,10vw,64px);height:auto;">
-                <span class="logo-text">cΔrovΣr0 <small>nodos</small></span>
-            </div>
-            <nav class="nav-links">
-                <a href="https://carover0.github.io/pagina/pivx-merchants.html">[PIVX MAP]</a>
-                <a href="https://carover0.github.io/pagina/firo-merchants.html">[FIRO MAP]</a>
-                <a href="https://carover0.github.io/pagina/cementerio.html">[CEMENTERIO]</a>
-                <a onclick="openModal('info')">[ACERCA]</a>
-                <a onclick="openModal('donate')">[APOYAR]</a>
-            </nav>
-        </header>
+        <div class="hero-banner">
+            <img src="assets/1banner.png" alt="cΔrovΣr0">
+        </div>
 
         <div class="card-grid">
 
@@ -499,7 +468,7 @@
                     <div class="node-info">
                         <div class="node-name">
                             <a href="https://carover0.github.io/pagina/firo-nodo.html">FIRO</a>
-							<span class="status online">MASTERNODO</span>
+                            <span class="status online">MASTERNODO</span>
                             <span class="status online" id="firo-status">ONLINE</span>
                             <span class="service-badge" id="svc-firo-lightwallet-badge">Lightwallet: verificando…</span>
                         </div>
@@ -514,7 +483,8 @@
                             <a href="https://carover0.github.io/pagina/firo-nombres.html">[NAMES]</a>
                             <a href="https://carover0.github.io/pagina/firo-explorer.html">[EXPLORADOR]</a>
                             <a href="https://carover0.github.io/pagina/firo-consola.html">[CONSOLA]</a>
-                        </div>                    </div>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="node-item">
@@ -547,13 +517,12 @@
                             <span>Mempool: <span class="val" id="pivx-mempool">—</span></span>
                             <span>Ver: <span class="val" id="pivx-version">—</span></span>
                         </div>
-
                         <div class="node-links"><span class="bullet">■</span>
                             <a href="https://carover0.github.io/pagina/pivx-explorer.html">[EXPLORADOR]</a>
                             <a href="https://carover0.github.io/pagina/pivx-consola.html">[CONSOLA]</a>
                             <a href="https://carover0.github.io/pagina/pivx-stakers.html">[STAKING]</a>
-
-                        </div>                    </div>
+                        </div>
+                    </div>
                 </div>
 
             </div>
@@ -589,16 +558,17 @@
 
                 <div class="vps-status-text online" id="vps-status">ALL SYSTEMS OPERATIONAL</div>
             </div>
-<div class="card card-full">
-  <div class="card-title">
-    <img src="assets/tron.png" alt="Tron" style="height:30px;width:30px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(79,70,229,0.2));">
-    TRON
-    <nav class="nav-links">
-      <a href="https://carover0.github.io/pagina/texplorer">[TEXPLORER]</a>
-	  <a href="https://carover0.github.io/pagina/txghost">[TXGHOST]</a>
-    </nav>
-    <span class="count" id="global-status" style="color:var(--green);font-size:12px;">INICIALIZANDO...</span>
-  </div>
+
+            <div class="card card-full">
+                <div class="card-title">
+                    <img src="assets/tron.png" alt="Tron" style="height:30px;width:30px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(79,70,229,0.2));">
+                    TRON
+                    <nav class="nav-links">
+                        <a href="https://carover0.github.io/pagina/texplorer">[TEXPLORER]</a>
+                        <a href="https://carover0.github.io/pagina/txghost">[TXGHOST]</a>
+                    </nav>
+                    <span class="count" id="global-status" style="color:var(--green);font-size:12px;">INICIALIZANDO...</span>
+                </div>
 
                 <div class="reactor-grid">
                     <div class="reactor-item">
@@ -609,7 +579,9 @@
 
                         <span class="metric-name">⚡ ENERGÍA BRUTA</span>
                         <div class="bar-line">
-                            <div class="bar" id="r1-energy-bar"></div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill energy" id="r1-energy-bar" style="width:0%"></div>
+                            </div>
                             <span class="percent" id="r1-energy-percent">—</span>
                         </div>
                         <div class="reactor-info" id="r1-energy-total">—</div>
@@ -617,7 +589,9 @@
 
                         <span class="metric-name" style="margin-top:8px;">📶 BANDWIDTH</span>
                         <div class="bar-line">
-                            <div class="bar" id="r1-bandwidth-bar"></div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill bandwidth" id="r1-bandwidth-bar" style="width:0%"></div>
+                            </div>
                             <span class="percent" id="r1-bandwidth-percent">—</span>
                         </div>
                         <div class="reactor-info" id="r1-bandwidth-total">—</div>
@@ -631,7 +605,9 @@
 
                         <span class="metric-name">⚡ ENERGÍA BRUTA</span>
                         <div class="bar-line">
-                            <div class="bar" id="r2-energy-bar"></div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill energy" id="r2-energy-bar" style="width:0%"></div>
+                            </div>
                             <span class="percent" id="r2-energy-percent">—</span>
                         </div>
                         <div class="reactor-info" id="r2-energy-total">—</div>
@@ -639,7 +615,9 @@
 
                         <span class="metric-name" style="margin-top:8px;">📶 BANDWIDTH</span>
                         <div class="bar-line">
-                            <div class="bar" id="r2-bandwidth-bar"></div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill bandwidth" id="r2-bandwidth-bar" style="width:0%"></div>
+                            </div>
                             <span class="percent" id="r2-bandwidth-percent">—</span>
                         </div>
                         <div class="reactor-info" id="r2-bandwidth-total">—</div>
@@ -735,53 +713,52 @@
         </div>
     </div>
 
+    <div class="modal-overlay" id="modal-info">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('info')">✕</button>
+            <div class="modal-title"><span class="icon"><img src="assets/info.png" width="32"></span> ¿QUE ES ESTO?</div>
+            <div class="modal-body">
+                <div class="layout-with-image">
 
-<div class="modal-overlay" id="modal-info">
-    <div class="modal">
-        <button class="modal-close" onclick="closeModal('info')">✕</button>
-        <div class="modal-title"><span class="icon"><img src="assets/info.png" width="32"></span> ¿QUE ES ESTO?</div>
-        <div class="modal-body">
-            <div class="layout-with-image">
-
-                <div class="layout-image" id="info-random-image-container">
-                    <img id="info-random-image" src="" alt="Info">
-                </div>
-
-                <div class="layout-text">
-                    <div class="desc">
-                        ▸ Es un hub de monitoreo para los nodos <span class="highlight">Firo y PIVX</span> que corro, el VPS que los hospeda y dos direcciones Tron que delegan recursos. Todo lo que ves sale de mi infraestructura: endpoints JSON propios y publicos. El cliente solo renderiza; no hay logica de negocio ni scripts de terceros en el navegador.
+                    <div class="layout-image" id="info-random-image-container">
+                        <img id="info-random-image" src="" alt="Info">
                     </div>
 
-                    <div class="desc" style="font-size:13px; color:#5a5348;">
-                        Sin CDNs, sin trackers, sin capa intermedia. Si el dato esta, es porque el nodo lo devolvio.
-                    </div>
+                    <div class="layout-text">
+                        <div class="desc">
+                            ▸ Es un hub de monitoreo para los nodos <span class="highlight">Firo y PIVX</span> que corro, el VPS que los hospeda y dos direcciones Tron que delegan recursos. Todo lo que ves sale de mi infraestructura: endpoints JSON propios y publicos. El cliente solo renderiza; no hay logica de negocio ni scripts de terceros en el navegador.
+                        </div>
 
-                    <div class="desc" style="margin-top:12px;">
-                        <span class="highlight">▸ QUE HAY ADENTRO</span>
-                    </div>
+                        <div class="desc" style="font-size:13px; color:#5a5348;">
+                            Sin CDNs, sin trackers, sin capa intermedia. Si el dato esta, es porque el nodo lo devolvio.
+                        </div>
 
-                    <ul class="feature-list">
-                        <li><span class="check">◈</span> <span class="highlight">Nodos full</span> → altura, peers, mempool y bloques, todo en tiempo real. <span class="chain">(Firo ×2, PIVX)</span></li>
-                        <li><span class="check">◈</span> <span class="highlight">VPS</span> → CPU, RAM y disco con umbrales de color, uptime y timestamp del ultimo poll. <span class="chain">(health.json)</span></li>
-                        <li><span class="check">◈</span> <span class="highlight">Tron</span> → energia bruta, disponible y delegada, mas bandwidth (net) de dos direcciones. Desglose de delegaciones por destino y explorador de bloques propio. <span class="chain">(R1, R2)</span></li>
-                        <li><span class="check">◈</span> <span class="highlight">Exploradores y consola RPC</span> → bloques, transacciones, direcciones y ejecucion de comandos contra el nodo. <span class="chain">(Firo, PIVX)</span></li>
-                        <li><span class="check">◈</span> <span class="highlight">Red</span> → masternodos, nombres registrados, staking, lightwalletd y cold staking. <span class="chain">(Firo, PIVX)</span></li>
-                        <li><span class="check">◈</span> <span class="highlight">Mapas</span> → comercios que aceptan PIVX y Firo, mas un registro de stablecoins discontinuadas. <span class="chain">(PIVX MAP, FIRO MAP)</span></li>
-                    </ul>
+                        <div class="desc" style="margin-top:12px;">
+                            <span class="highlight">▸ QUE HAY ADENTRO</span>
+                        </div>
 
-                    <div class="desc" style="margin-top:10px;">
-                        <span class="highlight">▸ POR QUE</span><br>
-                        Porque los datos de una red publica deberian poder consultarse sin depender de un explorador centralizado que decida que mostrar. Todo esto lo opero yo, asi que la latencia, el uptime y los errores son mios.
-                    </div>
+                        <ul class="feature-list">
+                            <li><span class="check">◈</span> <span class="highlight">Nodos full</span> → altura, peers, mempool y bloques, todo en tiempo real. <span class="chain">(Firo ×2, PIVX)</span></li>
+                            <li><span class="check">◈</span> <span class="highlight">VPS</span> → CPU, RAM y disco con umbrales de color, uptime y timestamp del ultimo poll. <span class="chain">(health.json)</span></li>
+                            <li><span class="check">◈</span> <span class="highlight">Tron</span> → energia bruta, disponible y delegada, mas bandwidth (net) de dos direcciones. Desglose de delegaciones por destino y explorador de bloques propio. <span class="chain">(R1, R2)</span></li>
+                            <li><span class="check">◈</span> <span class="highlight">Exploradores y consola RPC</span> → bloques, transacciones, direcciones y ejecucion de comandos contra el nodo. <span class="chain">(Firo, PIVX)</span></li>
+                            <li><span class="check">◈</span> <span class="highlight">Red</span> → masternodos, nombres registrados, staking, lightwalletd y cold staking. <span class="chain">(Firo, PIVX)</span></li>
+                            <li><span class="check">◈</span> <span class="highlight">Mapas</span> → comercios que aceptan PIVX y Firo, mas un registro de stablecoins discontinuadas. <span class="chain">(PIVX MAP, FIRO MAP)</span></li>
+                        </ul>
 
-                    <div class="divider">
-                        <span style="color:#3d3830;font-size:12px;"><span class="highlight">♥</span> Hecho con ♥ desde Argentina · <span class="highlight">cΔrovΣr0</span></span>
+                        <div class="desc" style="margin-top:10px;">
+                            <span class="highlight">▸ POR QUE</span><br>
+                            Porque los datos de una red publica deberian poder consultarse sin depender de un explorador centralizado que decida que mostrar. Todo esto lo opero yo, asi que la latencia, el uptime y los errores son mios.
+                        </div>
+
+                        <div class="divider">
+                            <span style="color:#3d3830;font-size:12px;"><span class="highlight">♥</span> Hecho con ♥ desde Argentina · <span class="highlight">cΔrovΣr0</span></span>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 
     <div class="modal-overlay" id="modal-donate">
         <div class="modal">
@@ -833,59 +810,59 @@
     </div>
 
     <div class="modal-overlay" id="modal-about">
-    <div class="modal">
-        <button class="modal-close" onclick="closeModal('about')">✕</button>
-        <div class="modal-title">
-            <span class="icon">❤️</span> QUIÉN SOY
-        </div>
-        <div class="modal-body">
-            <div class="layout-with-image">
-
-            <div class="layout-image" style="width: 300px;">
-                <img id="about-image" src="assets/yo.png" alt="Quién soy"
-                    style="width: 100%; height: auto; max-height: 540px; object-fit: contain; border-radius: 12px; border: 1px solid rgba(79,70,229,0.15);">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('about')">✕</button>
+            <div class="modal-title">
+                <span class="icon">❤️</span> QUIÉN SOY
             </div>
+            <div class="modal-body">
+                <div class="layout-with-image">
 
-                <div class="layout-text">
-                    <div class="desc">
-                        Soy <span class="highlight">Caro</span>... desarrolladora independiente, enfocada en tecnología blockchain, infraestructura y herramientas de código abierto.
+                    <div class="layout-image" style="width: 300px;">
+                        <img id="about-image" src="assets/yo.png" alt="Quién soy"
+                            style="width: 100%; height: auto; max-height: 540px; object-fit: contain; border-radius: 12px; border: 1px solid rgba(79,70,229,0.15);">
                     </div>
 
-                    <div class="desc">
-                        Trabajo principalmente con <span class="highlight">Python, JavaScript, PHP y tecnologías web</span>.
-                    </div>
+                    <div class="layout-text">
+                        <div class="desc">
+                            Soy <span class="highlight">Caro</span>... desarrolladora independiente, enfocada en tecnología blockchain, infraestructura y herramientas de código abierto.
+                        </div>
 
-                    <div class="divider"></div>
+                        <div class="desc">
+                            Trabajo principalmente con <span class="highlight">Python, JavaScript, PHP y tecnologías web</span>.
+                        </div>
 
-                    <div class="desc">
-                        <span class="highlight">▸ ENFOQUE</span>
-                    </div>
+                        <div class="divider"></div>
 
-                    <ul class="feature-list">
-                        <li><span class="check">•</span> Sistemas <span class="highlight">UTXO</span>, privacidad financiera y descentralización.</li>
-                        <li><span class="check">•</span> Herramientas propias para consulta, monitorización y análisis de datos <span class="highlight">on-chain</span>.</li>
-                        <li><span class="check">•</span> Administración de nodos y servicios independientes, priorizando la <span class="highlight">conexión directa</span> con las redes.</li>
-                        <li><span class="check">•</span> Comprensión de la arquitectura de cada sistema, sus dependencias y sus mecanismos.</li>
-                        <li><span class="check">•</span> Autocustodia, transparencia técnica y <span class="highlight">reducción de intermediarios</span>.</li>
-                    </ul>
+                        <div class="desc">
+                            <span class="highlight">▸ ENFOQUE</span>
+                        </div>
 
-                    <div class="desc" style="margin-top:10px;">
-                        <span class="highlight">▸ PROYECTOS</span><br>
-                        Trabajo con proyectos vinculados a <span class="highlight">Bitcoin, Bitcoin Cash, Litecoin, Firo, Tron y PIVX</span>. Mis desarrollos son proyectos personales, orientados a la utilidad, la simplicidad y la independencia tecnológica.
-                    </div>
+                        <ul class="feature-list">
+                            <li><span class="check">•</span> Sistemas <span class="highlight">UTXO</span>, privacidad financiera y descentralización.</li>
+                            <li><span class="check">•</span> Herramientas propias para consulta, monitorización y análisis de datos <span class="highlight">on-chain</span>.</li>
+                            <li><span class="check">•</span> Administración de nodos y servicios independientes, priorizando la <span class="highlight">conexión directa</span> con las redes.</li>
+                            <li><span class="check">•</span> Comprensión de la arquitectura de cada sistema, sus dependencias y sus mecanismos.</li>
+                            <li><span class="check">•</span> Autocustodia, transparencia técnica y <span class="highlight">reducción de intermediarios</span>.</li>
+                        </ul>
 
-                    <div class="desc" style="margin-top:10px;">
-                        Creo en <span class="highlight">construir, experimentar y verificar</span> antes que depender de soluciones de terceros.
-                    </div>
-                    <div><br></div>
-                    <div class="desc" style="margin-top:8px;">
-                        <a href="https://medium.com/@SchoolOnChain/entrevista-con-c%CE%B4rov%CF%83r0-d06b24b7251d" target="_blank" rel="noopener" style="color:var(--violet-soft);text-decoration:none;border-bottom:1px solid rgba(79,70,229,0.25);padding-bottom:2px;">→ Leer la entrevista que me realizo TRONSCHOOL</a>
+                        <div class="desc" style="margin-top:10px;">
+                            <span class="highlight">▸ PROYECTOS</span><br>
+                            Trabajo con proyectos vinculados a <span class="highlight">Bitcoin, Bitcoin Cash, Litecoin, Firo, Tron y PIVX</span>. Mis desarrollos son proyectos personales, orientados a la utilidad, la simplicidad y la independencia tecnológica.
+                        </div>
+
+                        <div class="desc" style="margin-top:10px;">
+                            Creo en <span class="highlight">construir, experimentar y verificar</span> antes que depender de soluciones de terceros.
+                        </div>
+                        <div><br></div>
+                        <div class="desc" style="margin-top:8px;">
+                            <a href="https://medium.com/@SchoolOnChain/entrevista-con-c%CE%B4rov%CF%83r0-d06b24b7251d" target="_blank" rel="noopener" style="color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(0,147,147,0.4);padding-bottom:2px;">→ Leer la entrevista que me realizo TRONSCHOOL</a>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
 
     <script>
         function openModal(type) {
@@ -906,12 +883,6 @@
                 const images = ['assets/firo7.png', 'assets/piv7.png'];
                 const randomImage = images[Math.floor(Math.random() * images.length)];
                 const imgElement = document.getElementById('info-random-image');
-                if (imgElement) imgElement.src = randomImage;
-            }
-            if (type === 'about') {
-                const images = ['assets/firo7.png', 'assets/piv7.png'];
-                const randomImage = images[Math.floor(Math.random() * images.length)];
-                const imgElement = document.getElementById('about-random-image');
                 if (imgElement) imgElement.src = randomImage;
             }
         }
@@ -1015,13 +986,13 @@
                 el.style.borderColor = 'rgba(49,219,114,0.15)';
                 el.style.background = 'rgba(49,219,114,0.05)';
             } else if (state === 'offline') {
-                el.style.color = 'var(--red)';
-                el.style.borderColor = 'rgba(255,117,111,0.15)';
-                el.style.background = 'rgba(255,117,111,0.05)';
+                el.style.color = 'var(--red-soft)';
+                el.style.borderColor = 'rgba(155,28,46,0.25)';
+                el.style.background = 'rgba(155,28,46,0.08)';
             } else {
                 el.style.color = 'var(--gold)';
-                el.style.borderColor = 'rgba(255,181,48,0.15)';
-                el.style.background = 'rgba(255,181,48,0.05)';
+                el.style.borderColor = 'rgba(247,147,26,0.2)';
+                el.style.background = 'rgba(247,147,26,0.06)';
             }
         }
 
@@ -1038,13 +1009,8 @@
                     mempool: d.mempool,
                     version: d.version
                 });
-                setServiceBadge(
-                    'svc-firo-lightwallet-badge',
-                    'ok',
-                    `Lightwallet: OK`
-                );
+                setServiceBadge('svc-firo-lightwallet-badge', 'ok', 'Lightwallet: OK');
             } catch (e) {
-                console.log('Firo error:', e);
                 offline('firo');
                 setServiceBadge('svc-firo-lightwallet-badge', 'offline', 'Lightwallet: OFFLINE');
             }
@@ -1067,7 +1033,6 @@
                 show('modal-firo2-relayfee', d.relayfee ? d.relayfee.toFixed(8) : '—');
                 show('modal-firo2-network', d.networkactive ? 'SÍ' : 'NO');
             } catch (e) {
-                console.log('Firo2 error:', e);
                 offline('firo2');
                 show('modal-firo2-height', 'ERROR');
                 show('modal-firo2-peers', '—');
@@ -1088,13 +1053,8 @@
                     mempool: d.mempool,
                     version: d.software_subversion
                 });
-                setServiceBadge(
-                    'svc-pivx-coldstake-badge',
-                    'ok',
-                    `Cold Staking: OK`
-                );
+                setServiceBadge('svc-pivx-coldstake-badge', 'ok', 'Cold Staking: OK');
             } catch (e) {
-                console.log('PIVX error:', e);
                 offline('pivx');
                 setServiceBadge('svc-pivx-coldstake-badge', 'offline', 'Cold Staking: OFFLINE');
             }
@@ -1121,7 +1081,6 @@
                     statusEl.className = 'vps-status-text online';
                 }
             } catch (e) {
-                console.log('VPS error:', e);
                 const statusEl = document.getElementById('vps-status');
                 statusEl.textContent = 'STATUS UNAVAILABLE';
                 statusEl.className = 'vps-status-text offline';
@@ -1141,21 +1100,11 @@
             return Math.round(num).toString();
         }
 
-        function setReactorBar(barId, available, total, isBandwidth = false) {
+        function setProgressBar(barId, available, total) {
             const bar = document.getElementById(barId);
             if (!bar) return 0;
             const percent = total > 0 ? Math.min(100, Math.round((available / total) * 100)) : 0;
-            const segments = 10;
-            const filled = Math.round((percent / 100) * segments);
-            bar.innerHTML = '';
-            for (let i = 0; i < segments; i++) {
-                const segment = document.createElement('i');
-                if (i < filled) {
-                    if (isBandwidth) segment.className = 'on bw';
-                    else segment.className = 'on';
-                }
-                bar.appendChild(segment);
-            }
+            bar.style.width = percent + '%';
             return percent;
         }
 
@@ -1172,25 +1121,14 @@
                 let hasMore = true;
 
                 while (hasMore) {
-                    const url =
-                        `https://apilist.tronscan.org/api/account/resourcev2?address=${address}&start=${start}&limit=${limit}&type=2&resourceType=${resourceType}`;
-
-                    const response = await fetch(url, {
-                        headers: { 'TRON-PRO-API-KEY': TRONSCAN_KEY }
-                    });
-
-                    if (!response.ok) {
-                        throw new Error(`HTTP error! status: ${response.status}`);
-                    }
-
+                    const url = `https://apilist.tronscan.org/api/account/resourcev2?address=${address}&start=${start}&limit=${limit}&type=2&resourceType=${resourceType}`;
+                    const response = await fetch(url, { headers: { 'TRON-PRO-API-KEY': TRONSCAN_KEY } });
+                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
                     const data = await response.json();
-
                     if (data.data && data.data.length > 0) {
                         allDelegations = allDelegations.concat(data.data);
                         start += limit;
-                        if (start >= data.total) {
-                            hasMore = false;
-                        }
+                        if (start >= data.total) hasMore = false;
                     } else {
                         hasMore = false;
                     }
@@ -1203,19 +1141,11 @@
                     const resourceValue = safeValue(item.resourceValue);
                     const receiverAddress = item.receiverAddress || 'unknown';
                     totalDelegatedEnergy += resourceValue;
-                    delegationDetails.push({
-                        to: receiverAddress,
-                        value: resourceValue
-                    });
+                    delegationDetails.push({ to: receiverAddress, value: resourceValue });
                 });
 
-                return {
-                    total: totalDelegatedEnergy,
-                    details: delegationDetails,
-                    count: allDelegations.length
-                };
+                return { total: totalDelegatedEnergy, details: delegationDetails, count: allDelegations.length };
             } catch (e) {
-                console.error('Error obteniendo delegaciones:', e);
                 return { total: 0, details: [], count: 0 };
             }
         }
@@ -1223,14 +1153,8 @@
         async function fetchReactorData(address, prefix) {
             try {
                 const urlDetail = `https://apilist.tronscan.org/api/accountv2?address=${address}`;
-                const responseDetail = await fetch(urlDetail, {
-                    headers: { 'TRON-PRO-API-KEY': TRONSCAN_KEY }
-                });
-
-                if (!responseDetail.ok) {
-                    throw new Error(`HTTP error! status: ${responseDetail.status}`);
-                }
-
+                const responseDetail = await fetch(urlDetail, { headers: { 'TRON-PRO-API-KEY': TRONSCAN_KEY } });
+                if (!responseDetail.ok) throw new Error(`HTTP error! status: ${responseDetail.status}`);
                 const data = await responseDetail.json();
 
                 const delegatedData = await getDelegatedResources(address, 2);
@@ -1252,39 +1176,31 @@
                 const totalNet = get('totalNet');
                 const netRemaining = get('totalNetRemaining');
 
-                const energyPercent = setReactorBar(`${prefix}-energy-bar`, energyDisponible, energiaBruta, false);
-                $(`${prefix}-energy-percent`).textContent = energiaBruta > 0 ? `${energyPercent}%` : "0%";
+                const energyPercent = setProgressBar(`${prefix}-energy-bar`, energyDisponible, energiaBruta);
+                $(`${prefix}-energy-percent`).textContent = energiaBruta > 0 ? `${energyPercent}%` : '0%';
 
                 $(`${prefix}-energy-total`).textContent =
                     `⚡ ${formatNumInt(energiaBruta)} BRUTA · ${formatNumInt(energyDisponible)} DISPONIBLE`;
 
                 let detailParts = [];
-                if (selfEnergyTotal > 0) {
-                    detailParts.push(`Actual: ${formatNumInt(selfEnergyTotal)}`);
-                }
-                if (acquiredEnergyTotal > 0) {
-                    detailParts.push(`Recibido: ${formatNumInt(acquiredEnergyTotal)}`);
-                }
-                if (totalDelegatedEnergy > 0) {
-                    detailParts.push(`Delegado: ${formatNumInt(totalDelegatedEnergy)} (${delegatedData.count} destinos)`);
-                }
+                if (selfEnergyTotal > 0) detailParts.push(`Actual: ${formatNumInt(selfEnergyTotal)}`);
+                if (acquiredEnergyTotal > 0) detailParts.push(`Recibido: ${formatNumInt(acquiredEnergyTotal)}`);
+                if (totalDelegatedEnergy > 0) detailParts.push(`Delegado: ${formatNumInt(totalDelegatedEnergy)} (${delegatedData.count} destinos)`);
 
-                $(`${prefix}-energy-detail`).textContent = detailParts.length > 0 ? detailParts.join(' · ') :
-                    'Sin staking activo';
+                $(`${prefix}-energy-detail`).textContent = detailParts.length > 0 ? detailParts.join(' · ') : 'Sin staking activo';
 
-                const bandwidthPercent = setReactorBar(`${prefix}-bandwidth-bar`, netRemaining, totalNet, true);
-                $(`${prefix}-bandwidth-percent`).textContent = totalNet > 0 ? `${bandwidthPercent}%` : "0%";
+                const bandwidthPercent = setProgressBar(`${prefix}-bandwidth-bar`, netRemaining, totalNet);
+                $(`${prefix}-bandwidth-percent`).textContent = totalNet > 0 ? `${bandwidthPercent}%` : '0%';
                 $(`${prefix}-bandwidth-total`).textContent =
                     `📶 ${formatNumInt(totalNet)} BRUTA · ${formatNumInt(netRemaining)} DISPONIBLE`;
 
-                $(`${prefix}-status`).textContent = "✅ ONLINE";
-                $(`${prefix}-status`).className = "status online";
+                $(`${prefix}-status`).textContent = '✅ ONLINE';
+                $(`${prefix}-status`).className = 'status online';
 
                 return { success: true };
             } catch (e) {
-                console.error(`❌ Error en ${prefix}:`, e);
-                $(`${prefix}-status`).textContent = "⚠️ OFFLINE";
-                $(`${prefix}-status`).className = "status offline";
+                $(`${prefix}-status`).textContent = '⚠️ OFFLINE';
+                $(`${prefix}-status`).className = 'status offline';
                 return { success: false };
             }
         }
@@ -1326,9 +1242,9 @@
             const statusText = document.getElementById('global-status-text');
             const globalStatus = document.getElementById('global-status');
             statusText.textContent = '🔄 ACTUALIZANDO...';
-            statusText.style.color = '#ffd700';
+            statusText.style.color = 'var(--gold)';
             globalStatus.textContent = 'ACTUALIZANDO...';
-            globalStatus.style.color = '#ffd700';
+            globalStatus.style.color = 'var(--gold)';
 
             try {
                 await Promise.all([
@@ -1338,16 +1254,15 @@
 
                 document.getElementById('last-update').textContent = new Date().toLocaleTimeString();
                 statusText.textContent = '🟢 SISTEMA OPERATIVO';
-                statusText.style.color = '#31db72';
+                statusText.style.color = 'var(--green)';
                 globalStatus.textContent = 'OPERATIVO';
-                globalStatus.style.color = '#31db72';
+                globalStatus.style.color = 'var(--green)';
                 startCountdown();
             } catch (error) {
-                console.error('Error en actualización:', error);
                 statusText.textContent = '⚠️ ERROR DE ACTUALIZACIÓN';
-                statusText.style.color = '#ff756f';
+                statusText.style.color = 'var(--red-soft)';
                 globalStatus.textContent = 'ERROR';
-                globalStatus.style.color = '#ff756f';
+                globalStatus.style.color = 'var(--red-soft)';
             } finally {
                 isUpdating = false;
             }
