@@ -298,7 +298,7 @@
         .vps-status-text.online { color: var(--green); }
         .vps-status-text.offline { color: var(--red-soft); }
 
-        .reactor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .reactor-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
         .reactor-item { background: rgba(255, 255, 255, 0.02); border-radius: 10px; padding: 16px 18px; border: 1px solid rgba(79, 70, 229, 0.04); min-width: 0; }
         .reactor-item:hover { border-color: rgba(79, 70, 229, 0.1); }
         .reactor-title { display: flex; align-items: center; gap: 10px; color: var(--violet-soft); font-size: 14px; margin-bottom: 10px; min-width: 0; flex-wrap: wrap; }
@@ -308,6 +308,12 @@
         .reactor-title .status.waiting { color: var(--gold); }
 
         .metric-name { display: block; color: #6a6255; font-size: 12px; margin-bottom: 4px; }
+        .metric-name svg {
+            width: 16px;
+            height: 16px;
+            opacity: 0.7;
+            animation: pulse 2s infinite;
+        }
         .bar-line { display: flex; align-items: center; gap: 9px; min-width: 0; }
         .bar-line .progress-bar-bg {
             flex: 1;
@@ -574,54 +580,42 @@
                 <div class="reactor-grid">
                     <div class="reactor-item">
                         <div class="reactor-title">
-                            <span>⚛️ R1</span>
-                            <span class="status waiting" id="r1-status">CONECTANDO...</span>
+                            <div class="title-left">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="var(--violet-soft)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px; animation: pulse-glow-violet 2s infinite;">
+                                    <circle cx="12" cy="12" r="1.5"></circle>
+                                    <ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(45 12 12)"></ellipse>
+                                    <ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-45 12 12)"></ellipse>
+                                </svg>
+                                <span>RECURSOS</span>
+                            </div>
+                            <span class="status waiting" id="tron-status">CONECTANDO...</span>
                         </div>
 
-                        <span class="metric-name">⚡ ENERGÍA BRUTA</span>
+                        <span class="metric-name">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                            ENERGÍA BRUTA
+                        </span>
                         <div class="bar-line">
                             <div class="progress-bar-bg">
-                                <div class="progress-bar-fill energy" id="r1-energy-bar" style="width:0%"></div>
+                                <div class="progress-bar-fill energy" id="tron-energy-bar" style="width:0%"></div>
                             </div>
-                            <span class="percent" id="r1-energy-percent">—</span>
+                            <span class="percent" id="tron-energy-percent">—</span>
                         </div>
-                        <div class="reactor-info" id="r1-energy-total">—</div>
-                        <div class="reactor-detail" id="r1-energy-detail">—</div>
-
-                        <span class="metric-name" style="margin-top:8px;">📶 BANDWIDTH</span>
+                        <div class="reactor-info" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+                            <span id="tron-energy-total">—</span>
+                            <span id="tron-energy-detail" class="reactor-detail" style="margin-top: 0;"></span>
+                        </div>
+                        <span class="metric-name" style="margin-top:8px;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 14 0M1.5 9.5a15 15 0 0 1 21 0"/></svg>
+                            BANDWIDTH
+                        </span>
                         <div class="bar-line">
                             <div class="progress-bar-bg">
-                                <div class="progress-bar-fill bandwidth" id="r1-bandwidth-bar" style="width:0%"></div>
+                                <div class="progress-bar-fill bandwidth" id="tron-bandwidth-bar" style="width:0%"></div>
                             </div>
-                            <span class="percent" id="r1-bandwidth-percent">—</span>
+                            <span class="percent" id="tron-bandwidth-percent">—</span>
                         </div>
-                        <div class="reactor-info" id="r1-bandwidth-total">—</div>
-                    </div>
-
-                    <div class="reactor-item">
-                        <div class="reactor-title">
-                            <span>⚛️ R2</span>
-                            <span class="status waiting" id="r2-status">CONECTANDO...</span>
-                        </div>
-
-                        <span class="metric-name">⚡ ENERGÍA BRUTA</span>
-                        <div class="bar-line">
-                            <div class="progress-bar-bg">
-                                <div class="progress-bar-fill energy" id="r2-energy-bar" style="width:0%"></div>
-                            </div>
-                            <span class="percent" id="r2-energy-percent">—</span>
-                        </div>
-                        <div class="reactor-info" id="r2-energy-total">—</div>
-                        <div class="reactor-detail" id="r2-energy-detail">—</div>
-
-                        <span class="metric-name" style="margin-top:8px;">📶 BANDWIDTH</span>
-                        <div class="bar-line">
-                            <div class="progress-bar-bg">
-                                <div class="progress-bar-fill bandwidth" id="r2-bandwidth-bar" style="width:0%"></div>
-                            </div>
-                            <span class="percent" id="r2-bandwidth-percent">—</span>
-                        </div>
-                        <div class="reactor-info" id="r2-bandwidth-total">—</div>
+                        <div class="reactor-info" id="tron-bandwidth-total">—</div>
                     </div>
                 </div>
 
@@ -1115,93 +1109,105 @@
         }
 
         async function getDelegatedResources(address, resourceType = 2) {
-            try {
-                let allDelegations = [];
-                let start = 0;
-                const limit = 100;
-                let hasMore = true;
+            let allDelegations = [];
+            let start = 0;
+            const limit = 100;
+            let hasMore = true;
 
-                while (hasMore) {
-                    const url = `https://apilist.tronscan.org/api/account/resourcev2?address=${address}&start=${start}&limit=${limit}&type=2&resourceType=${resourceType}`;
-                    const response = await fetch(url, { headers: { 'TRON-PRO-API-KEY': TRONSCAN_KEY } });
-                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-                    const data = await response.json();
-                    if (data.data && data.data.length > 0) {
-                        allDelegations = allDelegations.concat(data.data);
-                        start += limit;
-                        if (start >= data.total) hasMore = false;
-                    } else {
-                        hasMore = false;
-                    }
+            while (hasMore) {
+                const url = `https://apilist.tronscan.org/api/account/resourcev2?address=${address}&start=${start}&limit=${limit}&type=2&resourceType=${resourceType}`;
+                const response = await fetch(url, { headers: { 'TRON-PRO-API-KEY': TRONSCAN_KEY } });
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                const data = await response.json();
+                if (data.data && data.data.length > 0) {
+                    allDelegations = allDelegations.concat(data.data);
+                    start += limit;
+                    if (start >= data.total) hasMore = false;
+                } else {
+                    hasMore = false;
                 }
-
-                let totalDelegatedEnergy = 0;
-                let delegationDetails = [];
-
-                allDelegations.forEach(item => {
-                    const resourceValue = safeValue(item.resourceValue);
-                    const receiverAddress = item.receiverAddress || 'unknown';
-                    totalDelegatedEnergy += resourceValue;
-                    delegationDetails.push({ to: receiverAddress, value: resourceValue });
-                });
-
-                return { total: totalDelegatedEnergy, details: delegationDetails, count: allDelegations.length };
-            } catch (e) {
-                return { total: 0, details: [], count: 0 };
             }
+
+            let totalDelegatedEnergy = 0;
+            allDelegations.forEach(item => {
+                totalDelegatedEnergy += safeValue(item.resourceValue);
+            });
+
+            return { total: totalDelegatedEnergy, count: allDelegations.length };
         }
 
-        async function fetchReactorData(address, prefix) {
+        async function fetchReactorRaw(address) {
+            const urlDetail = `https://apilist.tronscan.org/api/accountv2?address=${address}`;
+            const responseDetail = await fetch(urlDetail, { headers: { 'TRON-PRO-API-KEY': TRONSCAN_KEY } });
+            if (!responseDetail.ok) throw new Error(`HTTP error! status: ${responseDetail.status}`);
+            const data = await responseDetail.json();
+
+            const delegatedData = await getDelegatedResources(address, 2);
+            const totalDelegatedEnergy = delegatedData.total;
+
+            const get = (field) => safeValue(data[field]);
+
+            const selfEnergyV2 = get('frozenForEnergyV2Value');
+            const selfEnergyV1 = get('frozenForEnergyValue');
+            const selfEnergyTotal = selfEnergyV2 + selfEnergyV1;
+
+            const acquiredEnergyV2 = get('acquiredDelegatedFrozenV2BalanceForEnergyValue');
+            const acquiredEnergyV1 = get('acquiredDelegatedFrozenBalanceForEnergyValue');
+            const acquiredEnergyTotal = acquiredEnergyV2 + acquiredEnergyV1;
+
+            return {
+                energiaBruta: selfEnergyTotal + acquiredEnergyTotal + totalDelegatedEnergy,
+                energyDisponible: get('totalEnergyRemaining'),
+                totalNet: get('totalNet'),
+                netRemaining: get('totalNetRemaining'),
+                selfEnergyTotal,
+                acquiredEnergyTotal,
+                delegatedEnergy: totalDelegatedEnergy,
+                delegatedCount: delegatedData.count
+            };
+        }
+
+        async function fetchReactorData() {
             try {
-                const urlDetail = `https://apilist.tronscan.org/api/accountv2?address=${address}`;
-                const responseDetail = await fetch(urlDetail, { headers: { 'TRON-PRO-API-KEY': TRONSCAN_KEY } });
-                if (!responseDetail.ok) throw new Error(`HTTP error! status: ${responseDetail.status}`);
-                const data = await responseDetail.json();
+                const results = await Promise.all([
+                    fetchReactorRaw(R1_ADDRESS),
+                    fetchReactorRaw(R2_ADDRESS)
+                ]);
 
-                const delegatedData = await getDelegatedResources(address, 2);
-                const totalDelegatedEnergy = delegatedData.total;
+                const sum = (key) => results.reduce((acc, r) => acc + r[key], 0);
 
-                const get = (field) => safeValue(data[field]);
+                const energiaBruta = sum('energiaBruta');
+                const energyDisponible = sum('energyDisponible');
+                const totalNet = sum('totalNet');
+                const netRemaining = sum('netRemaining');
+                const selfEnergyTotal = sum('selfEnergyTotal');
+                const acquiredEnergyTotal = sum('acquiredEnergyTotal');
+                const delegatedEnergy = sum('delegatedEnergy');
+                const delegatedCount = sum('delegatedCount');
 
-                const selfEnergyV2 = get('frozenForEnergyV2Value');
-                const selfEnergyV1 = get('frozenForEnergyValue');
-                const selfEnergyTotal = selfEnergyV2 + selfEnergyV1;
-
-                const acquiredEnergyV2 = get('acquiredDelegatedFrozenV2BalanceForEnergyValue');
-                const acquiredEnergyV1 = get('acquiredDelegatedFrozenBalanceForEnergyValue');
-                const acquiredEnergyTotal = acquiredEnergyV2 + acquiredEnergyV1;
-
-                const energiaBruta = selfEnergyTotal + acquiredEnergyTotal + totalDelegatedEnergy;
-                const energyDisponible = get('totalEnergyRemaining');
-
-                const totalNet = get('totalNet');
-                const netRemaining = get('totalNetRemaining');
-
-                const energyPercent = setProgressBar(`${prefix}-energy-bar`, energyDisponible, energiaBruta);
-                $(`${prefix}-energy-percent`).textContent = energiaBruta > 0 ? `${energyPercent}%` : '0%';
-
-                $(`${prefix}-energy-total`).textContent =
+                const energyPercent = setProgressBar('tron-energy-bar', energyDisponible, energiaBruta);
+                $('tron-energy-percent').textContent = energiaBruta > 0 ? `${energyPercent}%` : '0%';
+                $('tron-energy-total').textContent =
                     `⚡ ${formatNumInt(energiaBruta)} BRUTA · ${formatNumInt(energyDisponible)} DISPONIBLE`;
 
                 let detailParts = [];
                 if (selfEnergyTotal > 0) detailParts.push(`Actual: ${formatNumInt(selfEnergyTotal)}`);
                 if (acquiredEnergyTotal > 0) detailParts.push(`Recibido: ${formatNumInt(acquiredEnergyTotal)}`);
-                if (totalDelegatedEnergy > 0) detailParts.push(`Delegado: ${formatNumInt(totalDelegatedEnergy)} (${delegatedData.count} destinos)`);
+                if (delegatedEnergy > 0) detailParts.push(`Delegado: ${formatNumInt(delegatedEnergy)} (${delegatedCount} destinos)`);
+                $('tron-energy-detail').textContent = detailParts.length > 0 ? detailParts.join(' · ') : 'Sin staking activo';
 
-                $(`${prefix}-energy-detail`).textContent = detailParts.length > 0 ? detailParts.join(' · ') : 'Sin staking activo';
-
-                const bandwidthPercent = setProgressBar(`${prefix}-bandwidth-bar`, netRemaining, totalNet);
-                $(`${prefix}-bandwidth-percent`).textContent = totalNet > 0 ? `${bandwidthPercent}%` : '0%';
-                $(`${prefix}-bandwidth-total`).textContent =
+                const bandwidthPercent = setProgressBar('tron-bandwidth-bar', netRemaining, totalNet);
+                $('tron-bandwidth-percent').textContent = totalNet > 0 ? `${bandwidthPercent}%` : '0%';
+                $('tron-bandwidth-total').textContent =
                     `📶 ${formatNumInt(totalNet)} BRUTA · ${formatNumInt(netRemaining)} DISPONIBLE`;
 
-                $(`${prefix}-status`).textContent = '✅ ONLINE';
-                $(`${prefix}-status`).className = 'status online';
+                $('tron-status').textContent = '✅ ONLINE';
+                $('tron-status').className = 'status online';
 
                 return { success: true };
             } catch (e) {
-                $(`${prefix}-status`).textContent = '⚠️ OFFLINE';
-                $(`${prefix}-status`).className = 'status offline';
+                $('tron-status').textContent = '⚠️ OFFLINE';
+                $('tron-status').className = 'status offline';
                 return { success: false };
             }
         }
@@ -1248,16 +1254,20 @@
             globalStatus.style.color = 'var(--gold)';
 
             try {
-                await Promise.all([
-                    fetchReactorData(R1_ADDRESS, 'r1'),
-                    fetchReactorData(R2_ADDRESS, 'r2')
-                ]);
+                const res = await fetchReactorData();
 
                 document.getElementById('last-update').textContent = new Date().toLocaleTimeString();
-                statusText.textContent = '🟢 SISTEMA OPERATIVO';
-                statusText.style.color = 'var(--green)';
-                globalStatus.textContent = 'OPERATIVO';
-                globalStatus.style.color = 'var(--green)';
+                if (res.success) {
+                    statusText.textContent = '🟢 SISTEMA OPERATIVO';
+                    statusText.style.color = 'var(--green)';
+                    globalStatus.textContent = 'OPERATIVO';
+                    globalStatus.style.color = 'var(--green)';
+                } else {
+                    statusText.textContent = '⚠️ ERROR PARCIAL';
+                    statusText.style.color = 'var(--red-soft)';
+                    globalStatus.textContent = 'ERROR';
+                    globalStatus.style.color = 'var(--red-soft)';
+                }
                 startCountdown();
             } catch (error) {
                 statusText.textContent = '⚠️ ERROR DE ACTUALIZACIÓN';
