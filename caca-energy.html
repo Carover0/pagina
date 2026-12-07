@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CACA-ENERGIA — Compra de energía en TRON</title>
+<style>
+  :root {
+    --indigo: #4f46e5;
+    --indigo-soft: #818cf8;
+    --green: #27A17C;
+    --panel: rgba(0,0,0,.88);
+    --line: rgba(79,70,229,.5);
+    --ink: #e8e8ff;
+    --muted: #9aa0c8;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #05050a;
+    color: var(--ink);
+    font-family: 'Consolas', 'DejaVu Sans Mono', 'Courier New', monospace;
+    line-height: 1.55;
+    scroll-behavior: smooth;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(1200px 600px at 15% -10%, rgba(79,70,229,.16), transparent 60%),
+      radial-gradient(900px 500px at 110% 15%, rgba(39,161,124,.10), transparent 60%),
+      repeating-linear-gradient(0deg,
+        rgba(255,255,255,.02) 0px, rgba(255,255,255,.02) 1px,
+        transparent 1px, transparent 3px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 28px 18px 80px;
+  }
+
+  nav.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 4px 24px;
+    font-size: 13px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  nav.top .brand {
+    display: flex; align-items: center; gap: 10px;
+    color: #fff; font-weight: 700; letter-spacing: 1px;
+  }
+  nav.top .brand img { height: 28px; }
+  nav.top .brand small {
+    color: var(--muted); font-weight: 400; letter-spacing: .5px; margin-left: 6px;
+  }
+  nav.top .links {
+    display: flex; flex-wrap: wrap; gap: 12px;
+  }
+  nav.top .links a {
+    color: var(--muted); text-decoration: none; transition: color .15s;
+  }
+  nav.top .links a:hover { color: var(--green); }
+
+  header.hero {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    flex-wrap: wrap;
+    padding: 30px 26px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--panel);
+    box-shadow: 0 0 0 1px rgba(79,70,229,.15) inset, 0 20px 60px rgba(0,0,0,.6);
+  }
+
+  .logos { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .logos img { height: 80px; width: auto; }
+  .logos img.trx { height: 58px; }
+
+  .hero-txt { flex: 1 1 320px; }
+  .hero-txt .kicker {
+    font-size: 11px; letter-spacing: 2.5px; color: var(--green);
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .hero-txt h1 {
+    margin: 0; font-size: 32px; letter-spacing: .5px; color: #fff; line-height: 1.15;
+  }
+  .hero-txt h1 span { color: var(--indigo-soft); }
+  .hero-txt .claim {
+    margin-top: 14px; font-size: 15px; color: #dfe1ff;
+    border-left: 3px solid var(--green); padding-left: 14px;
+  }
+  .hero-txt .sub {
+    margin-top: 12px; color: var(--muted); font-size: 13.5px; max-width: 560px;
+  }
+  .meta-row {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px;
+  }
+  .meta {
+    font-size: 12px; padding: 4px 10px; border-radius: 6px;
+    border: 1px solid rgba(79,70,229,.4);
+    background: rgba(79,70,229,.08); color: #c9ccff;
+  }
+  .meta.green { border-color: var(--green); color: var(--green); background: rgba(39,161,124,.08); }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    margin-top: 22px;
+  }
+  .stat {
+    border: 1px solid rgba(79,70,229,.35);
+    border-radius: 12px;
+    background: rgba(10,10,22,.9);
+    padding: 16px;
+  }
+  .stat .num { font-size: 24px; color: var(--green); font-weight: 700; }
+  .stat .lbl { font-size: 12px; color: var(--muted); margin-top: 4px; letter-spacing: .5px; }
+
+  section {
+    margin-top: 26px;
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--panel);
+  }
+  section h2 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    color: var(--indigo-soft);
+    border-left: 3px solid var(--green);
+    padding-left: 10px;
+    letter-spacing: .5px;
+  }
+  section .num-idx {
+    color: var(--green); font-size: 12px; letter-spacing: 1px; margin-left: 13px;
+  }
+  section > p.intro { margin: 10px 0 4px; color: #cfd2f5; font-size: 14px; }
+  section h3 {
+    margin: 20px 0 8px;
+    font-size: 14px;
+    color: #c9ccff;
+    letter-spacing: .3px;
+  }
+  p { color: #cfd2f5; font-size: 14px; }
+
+  code, .mono {
+    font-family: inherit;
+    background: rgba(79,70,229,.14);
+    border: 1px solid rgba(79,70,229,.3);
+    padding: 1px 6px;
+    border-radius: 5px;
+    color: #dfe1ff;
+    font-size: .92em;
+  }
+
+  .caps {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+    margin-top: 12px;
+  }
+  .cap {
+    border: 1px solid rgba(79,70,229,.35);
+    border-radius: 10px;
+    background: rgba(10,10,22,.9);
+    padding: 16px 18px;
+    transition: border-color .18s;
+  }
+  .cap:hover { border-color: var(--green); }
+  .cap .cap-title {
+    display: flex; align-items: center; gap: 8px;
+    color: var(--green); font-weight: 700; font-size: 14px; margin-bottom: 6px;
+  }
+  .cap .cap-title .n { color: var(--indigo-soft); font-size: 12px; letter-spacing: 1px; }
+  .cap p { margin: 0; font-size: 13px; color: var(--muted); }
+
+  .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+  th, td {
+    text-align: left;
+    padding: 9px 10px;
+    border-bottom: 1px solid rgba(79,70,229,.25);
+    vertical-align: top;
+  }
+  th {
+    color: var(--indigo-soft);
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+  }
+  td .mono { font-size: 12px; word-break: break-all; }
+
+  .note {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-left: 3px solid var(--green);
+    background: rgba(39,161,124,.06);
+    border-radius: 0 8px 8px 0;
+    font-size: 13px;
+    color: #cfd2f5;
+  }
+  .note strong { color: var(--green); }
+
+  .flow-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 24px 0;
+    font-family: inherit;
+  }
+  .flow-box {
+    border: 1px solid rgba(79,70,229,.4);
+    background: rgba(10,10,22,.9);
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    text-align: center;
+    color: #dfe1ff;
+    position: relative;
+    z-index: 2;
+  }
+  .flow-box.highlight {
+    border-color: var(--green);
+    color: var(--green);
+    background: rgba(39,161,124,.08);
+  }
+  .flow-arrow {
+    color: var(--indigo-soft);
+    font-size: 18px;
+    line-height: 1;
+    margin: 6px 0;
+    z-index: 1;
+  }
+
+  .figure {
+    margin: 22px 0 6px;
+    padding: 18px;
+    border: 1px solid rgba(79,70,229,.35);
+    border-radius: 12px;
+    background: rgba(10,10,22,.9);
+    text-align: center;
+  }
+  .figure img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+  .figure figcaption {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: .3px;
+  }
+
+  footer {
+    margin-top: 34px;
+    text-align: center;
+    color: #6c7293;
+    font-size: 12px;
+    border-top: 1px solid rgba(79,70,229,.25);
+    padding-top: 18px;
+  }
+  footer a { color: var(--indigo-soft); text-decoration: none; }
+  footer a:hover { color: var(--green); }
+  footer .sig {
+    margin-top: 14px; font-size: 13px; color: #aab0e0;
+    font-style: italic;
+  }
+  footer .sig b { color: var(--green); font-style: normal; }
+
+  @media (max-width: 768px) {
+    header.hero {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 20px;
+    }
+    .logos img { height: 60px; }
+    .logos img.trx { height: 44px; }
+    .hero-txt h1 { font-size: 26px; }
+    nav.top { flex-direction: column; align-items: flex-start; }
+    nav.top .links { margin-top: 10px; gap: 10px; }
+    nav.top .links a { margin-left: 0; }
+  }
+
+  @media (max-width: 480px) {
+    .logos img { height: 48px; }
+    .logos img.trx { height: 36px; }
+    .hero-txt h1 { font-size: 22px; }
+    section { padding: 16px; }
+    .stats { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="top">
+    <div class="brand">
+      <img src="assets/caca-energy.png" alt="CACA-ENERGIA" />
+      <small>CACA-ENERGIA</small>
+    </div>
+    <div class="links">
+      <a href="#presentacion">[Presentación]</a>
+      <a href="#capacidades">[Capacidades]</a>
+      <a href="#flujo">[Flujo]</a>
+      <a href="#stack">[Stack]</a>
+      <a href="#alcance">[Alcance]</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="logos">
+      <img class="bot" src="assets/caca-energy.png" alt="CACA-ENERGIA bot" />
+      <img class="trx" src="assets/tron.png" alt="TRON" />
+    </div>
+    <div class="hero-txt">
+      <div class="kicker">Energía TRON · Delegación automática</div>
+      <h1>CACA-ENERGIA <span>Bot</span></h1>
+      <p class="claim">
+        Compra energía en TRON en segundos.<br/>
+        Pagás en TRX, el sistema valida y delega por vos.
+      </p>
+      <p class="sub">
+        Bot de Telegram que permite adquirir <b>energía</b> en la red TRON de forma
+        automatizada: el usuario elige un paquete, paga en TRX y el sistema valida la
+        transacción on-chain y delega la energía a su wallet. Al vencer el plazo, la
+        delegación se retira sola.
+      </p>
+
+      <div class="meta-row">
+        <span class="meta green">● OPERATIVO</span>
+        <span class="meta">Python · TeleBot · SQLite</span>
+        <span class="meta">TronGrid · Node.js</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><div class="num">2</div><div class="lbl">Paquetes de energía</div></div>
+    <div class="stat"><div class="num">15</div><div class="lbl">Minutos de delegación</div></div>
+    <div class="stat"><div class="num">100%</div><div class="lbl">Validación on-chain</div></div>
+    <div class="stat"><div class="num">Auto</div><div class="lbl">Retiro al vencer</div></div>
+  </div>
+
+  <section id="presentacion">
+    <h2>Presentación <span class="num-idx">/ 01</span></h2>
+    <p class="intro">
+      CACA-ENERGIA es un bot de Telegram para comprar <b>energía</b> en la red TRON.
+      El flujo es directo: el usuario elige un paquete, recibe una orden con el monto
+      en TRX y una dirección de pago, y valida el pago con el hash de la transacción.
+      El sistema verifica destino, monto y wallet del pagador, y delega la energía
+      automáticamente.
+    </p>
+    <p>
+      La delegación tiene duración limitada. Al vencer el plazo, un barrido automático
+      retira la energía delegada, sin intervención manual. El usuario puede consultar
+      la disponibilidad en tiempo real y, si hace falta, retirar una delegación puntual
+      con un comando manual.
+    </p>
+    <div class="note">
+      <strong>Alcance.</strong> Bot operativo para compra de energía con delegación
+      temporal. La validación del pago es on-chain y la delegación se retira
+      automáticamente al vencer el plazo. Sin custodia de fondos del usuario más allá
+      del pago de la orden.
+    </div>
+  </section>
+
+  <figure class="figure">
+    <img src="assets/caca-1.png" alt="CACA-ENERGIA en acción" width="700" />
+    <figcaption>CACA-ENERGIA — compra de energía en TRON desde Telegram.</figcaption>
+  </figure>
+
+  <section id="capacidades">
+    <h2>Capacidades <span class="num-idx">/ 02</span></h2>
+    <p class="intro">
+      Seis funciones concretas sobre la operación de energía en TRON.
+    </p>
+    <div class="caps">
+      <div class="cap">
+        <div class="cap-title"><span class="n">01</span> Compra sin fricción</div>
+        <p>Adquisición de energía directo desde Telegram, sin pasos extra ni interfaces externas.</p>
+      </div>
+      <div class="cap">
+        <div class="cap-title"><span class="n">02</span> Validación on-chain</div>
+        <p>Verificación de destino, monto y wallet del pagador antes de delegar.</p>
+      </div>
+      <div class="cap">
+        <div class="cap-title"><span class="n">03</span> Delegación automática</div>
+        <p>La energía se delega a la wallet que pagó, con duración limitada y controlada.</p>
+      </div>
+      <div class="cap">
+        <div class="cap-title"><span class="n">04</span> Retiro programado</div>
+        <p>Al vencer el plazo, la delegación se retira sola: sin intervención manual.</p>
+      </div>
+      <div class="cap">
+        <div class="cap-title"><span class="n">05</span> Disponibilidad en vivo</div>
+        <p>Panel con energía total, delegada, disponible y en uso en tiempo real.</p>
+      </div>
+      <div class="cap">
+        <div class="cap-title"><span class="n">06</span> Control manual</div>
+        <p>Comando de undelegate para retirar una delegación puntual cuando haga falta.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="flujo">
+    <h2>Flujo de operación <span class="num-idx">/ 03</span></h2>
+    <p class="intro">
+      De la elección del paquete al retiro automático, sin pasos manuales intermedios.
+    </p>
+    <div class="flow-container">
+      <div class="flow-box highlight">Usuario elige paquete</div>
+      <div class="flow-arrow">▼</div>
+      <div class="flow-box">Orden con monto en TRX + dirección</div>
+      <div class="flow-arrow">▼</div>
+      <div class="flow-box">Pago y validación con <code>/tx &lt;hash&gt;</code></div>
+      <div class="flow-arrow">▼</div>
+      <div class="flow-box">Verificación on-chain: destino · monto · wallet</div>
+      <div class="flow-arrow">▼</div>
+      <div class="flow-box highlight">Delegación de energía ──▶ wallet del pagador</div>
+      <div class="flow-arrow">▼</div>
+      <div class="flow-box">Retiro automático al vencer</div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <h2>Stack <span class="num-idx">/ 04</span></h2>
+    <div class="table-responsive">
+      <table>
+        <thead><tr><th>Capa</th><th>Tecnología</th></tr></thead>
+        <tbody>
+          <tr><td>Runtime</td><td>Python</td></tr>
+          <tr><td>Interfaz</td><td>Telegram (TeleBot)</td></tr>
+          <tr><td>Persistencia</td><td>SQLite</td></tr>
+          <tr><td>Blockchain</td><td>TronGrid · red TRON</td></tr>
+          <tr><td>Firma</td><td>Node.js</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="alcance">
+    <h2>Alcance <span class="num-idx">/ 05</span></h2>
+    <p class="intro">
+      Bot operativo para compra de energía con delegación temporal. La validación del
+      pago es on-chain y la delegación se retira automáticamente al vencer el plazo.
+      Sin custodia de fondos del usuario más allá del pago de la orden.
+    </p>
+  </section>
+
+  <figure class="figure">
+    <img src="assets/caca-2.png" alt="Red TRON" width="700" />
+    <figcaption>Red TRON — energía, delegación y recursos on-chain.</figcaption>
+  </figure>
+
+  <footer>
+    <a href="https://carover0.github.io/pagina/">[INICIO]</a>
+    <div class="sig">
+      <b>CACA-ENERGIA</b> — compra de energía en TRON, automatizada.
+    </div>
+  </footer>
+</div>
+</body>
+</html>
