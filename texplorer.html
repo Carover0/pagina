@@ -1589,22 +1589,30 @@ async function renderAccount(addr, acc, resources){
     }
   }
 
-  if (Array.isArray(acc.trc20)) {
-    for (const entry of acc.trc20) {
-      for (const [contract, rawBal] of Object.entries(entry)) {
-        const tok = await trc20Info(contract);
-        const human = Number(rawBal) / Math.pow(10, tok.decimals || 6);
-        
-        const link = `<span class="link" onclick="openContractInfo('${encodeURIComponent(contract)}')">${escapeHtml(tok.symbol)}</span>`;
-        
-        tokensRows += `<tr><td>${link} <span style="color:#888;font-size:11px">${escapeHtml(tok.name)}</span></td><td>${human.toLocaleString(undefined,{maximumFractionDigits:tok.decimals||6})}</td></tr>`;
-      }
+if (Array.isArray(acc.trc20)) {
+
+  const entries = [];
+  for (const entry of acc.trc20) {
+    for (const [contract, rawBal] of Object.entries(entry)) {
+      entries.push([contract, rawBal]);
     }
   }
 
-  if (tokensRows) {
-    html += section('Tokens', `<table class="param-table"><thead><tr><th>Token</th><th>Balance</th></tr></thead><tbody>${tokensRows}</tbody></table>`, true);
-  }
+  const infos = await Promise.all(entries.map(([c]) => trc20Info(c)));
+
+  entries.forEach(([contract, rawBal], i) => {
+    const tok = infos[i];
+    const human = Number(rawBal) / Math.pow(10, tok.decimals || 6);
+
+    const link = `<span class="link" onclick="openContractInfo('${encodeURIComponent(contract)}')">${escapeHtml(tok.symbol)}</span>`;
+
+    tokensRows += `<tr><td>${link} <span style="color:#888;font-size:11px">${escapeHtml(tok.name)}</span></td><td>${human.toLocaleString(undefined,{maximumFractionDigits:tok.decimals||6})}</td></tr>`;
+  });
+}
+
+if (tokensRows) {
+  html += section('Tokens', `<table class="param-table"><thead><tr><th>Token</th><th>Balance</th></tr></thead><tbody>${tokensRows}</tbody></table>`, true);
+}
 
   const historySectionId = 'history-' + addr.replace(/[^a-zA-Z0-9]/g, '');
   html += `
