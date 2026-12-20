@@ -32,21 +32,6 @@ body {
   padding: clamp(20px, 4vw, 80px) clamp(20px, 3vw, 40px);
   overflow-y: auto;
   position: relative;
-  cursor: none;
-}
-.smoke-particle {
-  position: fixed;
-  pointer-events: none;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(125, 211, 252, 0.5) 0%, transparent 90%);
-  filter: blur(1px);
-  z-index: 9999;
-  transform: translate(-50%, -50%);
-  animation: fadeOutSmoke 1.2s ease-out forwards;
-}
-@keyframes fadeOutSmoke {
-  0% { opacity: 0.8; transform: translate(-50%, -50%) scale(1); }
-  100% { opacity: 0; transform: translate(-50%, -50%) scale(2.5) translateY(-30px); }
 }
 .container {
   background: var(--bg-mid);
@@ -208,24 +193,6 @@ a.grave-address:hover { color: var(--bone); text-decoration: underline; }
 </div>
 
   <script>
-    let lastX = 0, lastY = 0;
-    document.addEventListener('mousemove', (e) => {
-      const dist = Math.hypot(e.clientX - lastX, e.clientY - lastY);
-      if (dist > 12) { 
-        const particle = document.createElement('div');
-        particle.className = 'smoke-particle';
-        const size = 30 + Math.random() * 25; 
-        particle.style.width = size + 'px';
-        particle.style.height = size + 'px';
-        particle.style.left = e.clientX + 'px';
-        particle.style.top = e.clientY + 'px';
-        document.body.appendChild(particle);
-        setTimeout(() => particle.remove(), 1200);
-        lastX = e.clientX;
-        lastY = e.clientY;
-      }
-    });
-
 const TRONGRID_EVENTS = 'https://api.trongrid.io/v1/contracts/TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t/events';
 const USDT_TRON_CONTRACT = 'TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t';
 const TRONGRID_KEY = 'a9d4c385-3529-46a5-94b4-1d3adbc45978';
