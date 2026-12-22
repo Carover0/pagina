@@ -1,142 +1,463 @@
-<html lang="es"> 
+<!DOCTYPE html>
+<html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cementerio de USDT & USDC - Tron & Ethereum</title>
+<title>Cementerio de monedas estables · Tron · Ethereum · XRPL</title>
 <link rel="icon" type="image/png" href="assets/frozen.png">
 <style>
 :root {
-  --bg-deep: #04060a;
-  --bg-mid: #0a101d;
-  --stone: #1c2638;
-  --stone-light: #384861;
-  --moss: #2a3b4c;
-  --moss-soft: #7dd3fc;
-  --bone: #e2e8f0;
-  --bone-dim: #94a3b8;
-  --grave-red: #1e3a5f;
-  --grave-red-soft: #93c5fd;
-  --text: #e2e8f0;
-  --text-muted: #94a3b8;
+  --violet: #4f46e5;
+  --violet-soft: #4f46e5;
+  --teal: #009393;
+  --teal-soft: #009393;
+  --gold: #f7931a;
+  --red: #9b1c2e;
+  --red-soft: #9b1c2e;
+  --green: #078759;
+  --bg-deep: #0a080c;
+  --bg-mid: #0d0b14;
+  --text: #ece8e0;
+  --text-muted: #6a6255;
+  --text-dim: #5a5348;
+  --bone: #f5ede4;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { overflow-x: hidden; }
+
 body {
-  font-family: 'Lucida Console', 'Monaco', monospace;
-  background: var(--bg-deep);
-  color: var(--text);
   min-height: 100vh;
+  background: var(--bg-deep);
+  background-image:
+    radial-gradient(ellipse at 30% 40%, rgba(79, 70, 229, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 80%, rgba(79, 70, 229, 0.05) 0%, transparent 50%),
+    linear-gradient(160deg, #0a080c 0%, #0d0b14 50%, #0a080c 100%);
+  font-family: 'Lucida Console', 'Courier New', monospace;
+  color: var(--text);
   display: flex;
   align-items: flex-start;
-  justify-content: flex-start;
-  padding: clamp(20px, 4vw, 80px) clamp(20px, 3vw, 40px);
-  overflow-y: auto;
-  position: relative;
+  justify-content: center;
+  padding: 20px 28px;
 }
-.container {
-  background: var(--bg-mid);
-  border: 1px solid var(--stone-light);
-  border-radius: 14px;
-  padding: clamp(20px, 4vw, 40px) clamp(16px, 3vw, 32px);
-  max-width: 1100px;
+
+.app {
   width: 100%;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
-  position: relative;
-  margin: 0 auto;
+  max-width: 1100px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
   min-width: 0;
-  z-index: 1;
 }
-.container-inner { display: flex; gap: clamp(16px, 3vw, 32px); align-items: flex-start; }
-.hero-col { flex-shrink: 0; width: clamp(120px, 16vw, 200px); display: flex; justify-content: center; align-items: flex-start; padding-top: 4px; }
-.hero-col img { width: 100%; height: auto; max-height: 540px; object-fit: contain; opacity: 0.9; }
-.content-col { flex: 1; min-width: 0; }
-h1 { font-size: clamp(18px, 4vw, 24px); margin-bottom: 8px; color: var(--bone); letter-spacing: 0.5px; word-break: break-word; text-align: left; }
-.subtitle { color: var(--text-muted); font-size: 13px; margin-bottom: 24px; line-height: 1.6; text-align: left; }
-.search-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
-#searchAddress { flex: 1; min-width: 240px; padding: 14px 16px; border-radius: 8px; border: 1px solid var(--stone-light); background: var(--bg-deep); color: var(--bone); font-size: 14px; font-family: 'Lucida Console', 'Monaco', monospace; outline: none; transition: border 0.2s; max-width: 100%; }
-#searchAddress::placeholder { color: var(--stone-light); }
-#searchAddress:focus { border-color: var(--moss-soft); box-shadow: 0 0 0 3px rgba(125, 211, 252, 0.1); }
-.search-bar button { padding: 14px 28px; border-radius: 8px; border: 1px solid var(--moss-soft); background: var(--moss); color: var(--bone); font-size: 13px; font-weight: 600; font-family: 'Lucida Console', 'Monaco', monospace; cursor: pointer; transition: transform 0.1s, background 0.2s; white-space: nowrap; flex-shrink: 0; }
-.search-bar button:hover:not(:disabled) { transform: translateY(-1px); background: var(--stone); }
+
+.head-card {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 14px;
+  border: 1px solid rgba(79, 70, 229, 0.08);
+  padding: 24px 28px;
+  backdrop-filter: blur(8px);
+  position: relative;
+  min-width: 0;
+}
+
+h1 {
+  font-size: clamp(18px, 4vw, 22px);
+  letter-spacing: 1px;
+  color: var(--violet-soft);
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(79, 70, 229, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  word-break: break-word;
+}
+.subtitle {
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: left;
+}
+
+.search-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 18px 0 6px;
+}
+#searchAddress {
+  flex: 1;
+  min-width: 240px;
+  padding: 13px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(79, 70, 229, 0.2);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--bone);
+  font-size: 13px;
+  font-family: 'Lucida Console', 'Courier New', monospace;
+  outline: none;
+  transition: border 0.2s, box-shadow 0.2s;
+  max-width: 100%;
+}
+#searchAddress::placeholder { color: var(--text-dim); }
+#searchAddress:focus {
+  border-color: var(--violet-soft);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+.search-bar button {
+  padding: 13px 26px;
+  border-radius: 8px;
+  border: 1px solid rgba(79, 70, 229, 0.3);
+  background: rgba(79, 70, 229, 0.08);
+  color: var(--violet-soft);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Lucida Console', 'Courier New', monospace;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.1s;
+  white-space: nowrap;
+  flex-shrink: 0;
+  letter-spacing: 0.3px;
+}
+.search-bar button:hover:not(:disabled) {
+  background: rgba(79, 70, 229, 0.15);
+  border-color: rgba(79, 70, 229, 0.5);
+  transform: translateY(-1px);
+}
 .search-bar button:disabled { opacity: 0.5; cursor: not-allowed; }
-.stats-row { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; padding: 16px; background: var(--bg-deep); border-radius: 10px; border: 1px solid var(--stone); }
+
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 18px 0 20px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 10px;
+  border: 1px solid rgba(79, 70, 229, 0.06);
+}
 .stat-item { flex: 1; min-width: 130px; text-align: center; }
-.stat-value { font-size: 22px; font-weight: 700; color: var(--moss-soft); display: block; line-height: 1.2; }
-.stat-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
-.list-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding: 0 4px; flex-wrap: wrap; gap: 12px; }
+.stat-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--violet-soft);
+  display: block;
+  line-height: 1.2;
+  letter-spacing: 0.5px;
+}
+.stat-label {
+  font-size: 11px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  padding: 0 4px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
 .list-header span { font-size: 13px; color: var(--text-muted); }
+
 .grave-list { display: flex; flex-direction: column; gap: 16px; }
-.grave-card {
-  background: var(--bg-deep);
-  border-radius: 47px 47px 10px 10px;
-  padding: 24px 16px 20px 16px;
-  border: 1px solid var(--stone-light);
-  border-top: 4px solid var(--grave-red);
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-muted);
+  font-size: 13px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 10px;
+  border: 1px dashed rgba(79, 70, 229, 0.15);
+}
+
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(236, 232, 224, 0.2);
+  border-top-color: var(--violet-soft);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.footer {
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(79, 70, 229, 0.06);
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-dim);
+  line-height: 1.8;
+}
+.footer a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+.footer a:hover { color: var(--violet-soft); }
+
+.top-actions {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+}
+.top-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(79, 70, 229, 0.08);
+  border: 1px solid rgba(79, 70, 229, 0.2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--violet-soft);
+  font-size: 17px;
+  flex-shrink: 0;
+  transition: transform 0.2s, background 0.2s, border-color 0.2s;
+}
+.top-btn:hover {
+  transform: scale(1.1);
+  background: rgba(79, 70, 229, 0.15);
+  border-color: rgba(79, 70, 229, 0.4);
+}
+.top-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 12px;
+  margin-right: 6px;
+  transition: color 0.2s;
+}
+.top-link:hover { color: var(--violet-soft); }
+
+.event-list { display: flex; flex-direction: column; gap: 8px; }
+.event-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(79, 70, 229, 0.06);
+  border-left: 3px solid var(--red);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 12px;
+  transition: background 0.2s, border-color 0.2s;
+  min-width: 0;
+}
+.event-row:hover {
+  background: rgba(79, 70, 229, 0.04);
+  border-color: rgba(79, 70, 229, 0.12);
+  border-left-color: var(--red);
+}
+.event-row .candle { font-size: 18px; flex-shrink: 0; }
+.event-row .ev-addr { color: var(--bone); font-weight: 600; word-break: break-all; }
+.event-row .ev-addr a { color: inherit; text-decoration: none; }
+.event-row .ev-addr a:hover { color: var(--violet-soft); text-decoration: underline; }
+.event-row .ev-meta {
+  color: var(--text-dim);
+  margin-left: auto;
+  text-align: right;
+  white-space: nowrap;
+}
+.event-row .ev-meta a {
+  color: var(--violet-soft);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--violet-soft);
+}
+.event-row .ev-meta a:hover { color: var(--bone); border-color: var(--bone); }
+
+.load-more {
+  display: block;
+  margin: 16px auto 0;
+  padding: 10px 24px;
+  background: rgba(79, 70, 229, 0.08);
+  border: 1px solid rgba(79, 70, 229, 0.2);
+  color: var(--violet-soft);
+  border-radius: 8px;
+  font-family: 'Lucida Console', monospace;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.load-more:hover:not(:disabled) {
+  background: rgba(79, 70, 229, 0.15);
+  border-color: rgba(79, 70, 229, 0.4);
+}
+.load-more:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(2px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 200;
+}
+.modal-overlay.open { display: flex; }
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(79, 70, 229, 0.15);
+  background: var(--bg-mid);
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: 0.2s;
+  font-family: 'Lucida Console', monospace;
+}
+.modal-close:hover {
+  background: rgba(79, 70, 229, 0.08);
+  color: var(--violet-soft);
+}
+
+.modal {
+  background: var(--bg-mid);
+  border-radius: 16px;
+  border: 3px solid rgba(129, 140, 248, 0.35);
+  box-shadow:
+    0 0 22px rgba(79, 70, 229, 0.25),
+    0 0 42px rgba(79, 70, 229, 0.12),
+    inset 0 0 28px rgba(79, 70, 229, 0.05);
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: clamp(20px, 4vw, 32px);
+  position: relative;
+}
+.modal::-webkit-scrollbar { width: 4px; }
+.modal::-webkit-scrollbar-thumb { background: rgba(79, 70, 229, 0.2); border-radius: 10px; }
+
+.modal h2 {
+  color: var(--violet-soft);
+  font-size: 19px;
+  letter-spacing: 1px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  padding-right: 40px;
+  border-bottom: 1px solid rgba(79, 70, 229, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.modal p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #d2c8b7;
+  margin-bottom: 12px;
+}
+.modal p strong { color: var(--bone); }
+.modal code {
+  color: var(--violet-soft);
+  background: rgba(79, 70, 229, 0.08);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 12px;
+  word-break: break-all;
+}
+
+.result-big-icon {
+  text-align: center;
+  font-size: 64px;
+  line-height: 1;
+  margin: 4px 0 10px;
+  filter: drop-shadow(0 0 18px rgba(129, 140, 248, 0.45));
+  animation: snowFloat 3s ease-in-out infinite;
+}
+@keyframes snowFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.result-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(79, 70, 229, 0.08);
+  border-radius: 10px;
+  padding: 18px 18px 16px 18px;
   text-align: center;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  max-width: 330px;
+  gap: 14px;
+  backdrop-filter: blur(8px);
 }
-.grave-header { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 16px; }
-.grave-address { font-size: 13px; font-weight: 600; color: var(--grave-red-soft); word-break: break-all; max-width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-a.grave-address { text-decoration: none; transition: color 0.2s; }
-a.grave-address:hover { color: var(--bone); text-decoration: underline; }
-.grave-address .tomb-icon { font-size: 24px; }
-.grave-badge { font-size: 10px; background: rgba(30, 58, 95, 0.4); border: 1px solid rgba(147, 197, 253, 0.3); border-radius: 4px; padding: 4px 10px; color: var(--grave-red-soft); text-transform: uppercase; letter-spacing: 0.5px; }
-.grave-details { display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: var(--text-muted); border-top: 1px solid var(--stone); padding-top: 16px; }
-.grave-details strong { color: var(--bone); font-weight: 500; }
-.grave-details a { color: var(--moss-soft); text-decoration: none; border-bottom: 1px dashed var(--moss-soft); align-self: center; margin-top: 4px; padding-bottom: 2px; transition: color 0.2s; cursor: pointer; }
-.grave-details a:hover { color: var(--bone); border-color: var(--bone); }
-.empty-state { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 13px; background: var(--bg-deep); border-radius: 10px; border: 1px dashed var(--stone); }
-.spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(226, 232, 240, 0.2); border-top-color: var(--bone); border-radius: 50%; animation: spin 0.7s linear infinite; vertical-align: middle; margin-right: 8px; }
-.footer { margin-top: 32px; text-align: center; font-size: 11px; color: var(--text-muted); line-height: 1.8; }
-.footer a { color: var(--moss-soft); text-decoration: none; }
-.footer a:hover { text-decoration: underline; }
-.top-actions { position: absolute; top: 16px; right: 16px; display: flex; gap: 10px; z-index: 10; flex-wrap: wrap; align-items: center; justify-content: flex-end; }
-.top-btn { width: 44px; height: 44px; border-radius: 50%; background: var(--stone); border: 1px solid var(--moss-soft); cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--bone); font-size: 18px; flex-shrink: 0; transition: transform 0.2s; }
-.top-btn:hover { transform: scale(1.1); }
-.top-link { color: var(--text-muted); text-decoration: none; font-size: 13px; margin-right: 6px; transition: color 0.2s; }
-.top-link:hover { color: var(--moss-soft); }
-.modal-overlay { position: fixed; inset: 0; background: rgba(4, 6, 10, 0.85); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 200; }
-.modal-overlay.open { display: flex; }
-.modal-close { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--stone-light); background: var(--bg-deep); color: var(--text-muted); cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 10; transition: 0.2s; }
-.modal-close:hover { background: rgba(255,255,255,0.1); color: var(--bone); }
-.modal { background: var(--bg-mid); border: 1px solid var(--stone-light); border-top: 3px solid var(--grave-red); border-radius: 14px; max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; padding: clamp(20px, 4vw, 32px); position: relative; }
-.modal h2 { font-size: clamp(16px, 4vw, 18px); margin-bottom: 16px; color: var(--moss-soft); padding-right: 40px; }
-.modal p { font-size: 13px; line-height: 1.7; color: var(--bone-dim); margin-bottom: 12px; }
-.modal p strong { color: var(--bone); }
-.event-list { display: flex; flex-direction: column; gap: 8px; }
-.event-row {
-  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-  background: var(--bg-deep); border: 1px solid var(--stone);
-  border-left: 3px solid var(--grave-red); border-radius: 8px;
-  padding: 12px 14px; font-size: 12px;
+.result-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
 }
-.event-row .candle { font-size: 18px; flex-shrink: 0; }
-.event-row .ev-addr { color: var(--grave-red-soft); font-weight: 600; word-break: break-all; }
-.event-row .ev-addr a { color: inherit; text-decoration: none; }
-.event-row .ev-addr a:hover { color: var(--bone); text-decoration: underline; }
-.event-row .ev-meta { color: var(--text-muted); margin-left: auto; text-align: right; white-space: nowrap; }
-.event-row .ev-meta a { color: var(--moss-soft); text-decoration: none; border-bottom: 1px dashed var(--moss-soft); }
-.event-row .ev-meta a:hover { color: var(--bone); }
-.load-more {
-  display: block; margin: 16px auto 0; padding: 10px 24px;
-  background: var(--stone); border: 1px solid var(--stone-light);
-  color: var(--bone); border-radius: 8px; font-family: 'Lucida Console', monospace;
-  font-size: 12px; cursor: pointer;
+.result-address {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bone);
+  word-break: break-all;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
 }
-.load-more:hover:not(:disabled) { background: var(--bg-deep); }
-.load-more:disabled { opacity: 0.4; cursor: not-allowed; }
-@keyframes spin { to { transform: rotate(360deg); } }
+.result-address .tomb-icon { font-size: 22px; }
+.result-badge {
+  font-size: 10px;
+  background: rgba(79, 70, 229, 0.08);
+  border: 1px solid rgba(79, 70, 229, 0.2);
+  border-radius: 10px;
+  padding: 4px 10px;
+  color: var(--violet-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+.result-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-top: 1px solid rgba(79, 70, 229, 0.06);
+  padding-top: 14px;
+}
+.result-details strong { color: var(--bone); font-weight: 500; }
+.result-details a {
+  color: var(--violet-soft);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--violet-soft);
+  align-self: center;
+  margin-top: 4px;
+  padding-bottom: 2px;
+  transition: color 0.2s, border-color 0.2s;
+  cursor: pointer;
+}
+.result-details a:hover { color: var(--bone); border-color: var(--bone); }
+
 @media (max-width: 720px) {
   body { padding: 12px 10px; }
-  .container { padding: 20px 16px; }
-  .container-inner { flex-direction: column; align-items: center; }
-  .hero-col { width: 100%; max-width: 200px; margin-bottom: 20px; }
-  .hero-col img { max-height: 250px; }
-  .content-col { width: 100%; }
-  h1, .subtitle { text-align: center; }
+  .head-card { padding: 20px 16px; }
+  h1 { font-size: 18px; }
   .search-bar { flex-direction: column; }
   .search-bar button { width: 100%; }
   .stats-row { flex-direction: column; gap: 12px; padding: 16px 10px; }
@@ -145,36 +466,48 @@ a.grave-address:hover { color: var(--bone); text-decoration: underline; }
 @media (max-width: 600px) {
   .top-actions { top: 10px; right: 10px; }
   .top-link { display: none; }
-  .grave-address { font-size: 11px; }
+  .result-address { font-size: 11px; }
+  .result-big-icon { font-size: 48px; }
+  .event-row .ev-meta { margin-left: 0; text-align: left; white-space: normal; }
 }
 </style>
 </head>
 <body>
 
-  <main class="container">
-    <div class="top-actions">
-      <a href="https://carover0.github.io/pagina/" target="_self" rel="noopener" class="top-link">[INICIO]</a>
-      <button class="top-btn" id="infoBtn" aria-label="Sobre este cementerio" title="Sobre este cementerio">🪦</button>
-    </div>
-    <div class="container-inner">
-      <div class="hero-col"><img src="assets/parka1.png" alt="Parka"></div>
-      <div class="content-col">
-        <h1><br>🪦 Cementerio de monedas estables</h1>
-          <p class="subtitle">Direcciones congeladas por Tether en Tron, por Tether/Circle en Ethereum y trust lines de RLUSD congeladas o clawback por Ripple en XRPL. TUSD no figura en este cementerio: no necesita bloqueo, tenerla ya es estar muerto. USDD tampoco figura aca, no hay blacklist que consultar, tenerla es vivir en el corredor de la muerte. Antes de enviar, verifica que tu contraparte no esta en blacklist.</p>
-           <div class="search-bar">
-            <input type="text" id="searchAddress" placeholder="Buscar (T... / 0x... / r...)" autocomplete="off" spellcheck="false">
-          <button id="searchBtn">Buscar</button>
-        </div>
-        <div class="stats-row" id="statsRow">
-          <div class="stat-item"><span class="stat-value" id="statTotal">—</span><span class="stat-label">Eventos cargados</span></div>
-        </div>
-        <div class="list-header">
-          <span id="listInfo">Cargando...</span>
-        </div>
-        <div class="grave-list" id="graveList"><div class="empty-state">Cargando datos del cementerio...</div></div>
-        <footer class="footer">Consulta directa a TronGrid (eventos en vivo) y Ethereum RPC · Datos on-chain<br><br><a href="https://carover0.github.io/pagina/" target="_self" rel="noopener">[INICIO]</a></footer>
+  <main class="app">
+    <section class="head-card">
+      <div class="top-actions">
+        <a href="https://carover0.github.io/pagina/" target="_self" rel="noopener" class="top-link">[INICIO]</a>
+        <button class="top-btn" id="infoBtn" aria-label="Sobre este cementerio" title="Sobre este cementerio">⚠️</button>
       </div>
-    </div>
+
+      <h1>🔒 Cementerio de monedas estables</h1>
+      <p class="subtitle">
+        Direcciones congeladas por Tether en Tron, por Tether/Circle en Ethereum y trust lines de RLUSD congeladas o clawback por Ripple en XRPL.
+        TUSD no figura en este cementerio: no necesita bloqueo, tenerla ya es estar muerto. USDD tampoco figura aca, no hay blacklist que consultar, tenerla es vivir en el corredor de la muerte.
+        Antes de enviar, verifica que tu contraparte no esta en blacklist.
+      </p>
+
+      <div class="search-bar">
+        <input type="text" id="searchAddress" placeholder="Buscar (T... / 0x... / r...)" autocomplete="off" spellcheck="false">
+        <button id="searchBtn">Buscar</button>
+      </div>
+
+      <div class="stats-row" id="statsRow">
+        <div class="stat-item"><span class="stat-value" id="statTotal">—</span><span class="stat-label">Eventos cargados</span></div>
+      </div>
+
+      <div class="list-header">
+        <span id="listInfo">Cargando...</span>
+      </div>
+
+      <div class="grave-list" id="graveList"><div class="empty-state">Cargando datos del cementerio...</div></div>
+
+      <footer class="footer">
+        Consulta directa a TronGrid (eventos en vivo) y Ethereum RPC · Datos on-chain<br><br>
+        <a href="https://carover0.github.io/pagina/" target="_self" rel="noopener">[INICIO]</a>
+      </footer>
+    </section>
   </main>
 
 <div class="modal-overlay" id="infoOverlay">
@@ -185,14 +518,22 @@ a.grave-address:hover { color: var(--bone); text-decoration: underline; }
     <p>En Ethereum, podes buscar cualquier dirección <code>0x...</code> para verificar su estado en <strong>USDT (Tether)</strong> y <strong>USDC (Circle)</strong> al mismo tiempo. Una dirección aca <strong>no puede enviar el token bloqueado</strong>.</p>
     <p>En XRPL, podes buscar cualquier dirección <code>r...</code> para verificar si tiene una trust line de <strong>RLUSD (Ripple)</strong> y si esa trust line está congelada por el emisor. Ripple no usa una blacklist de direcciones: el control está en la cuenta emisora <code>rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De</code>, que conserva los flags <code>noFreeze: false</code> (puede congelar trust lines individuales) y <code>allowTrustLineClawback: true</code> (puede recuperar tokens ya emitidos).</p>
     <p>También se consulta si USDC está <strong>pausado globalmente</strong> (función <code>paused()</code> de Circle).</p>
-    <p style="border-top:1px solid var(--stone); padding-top:16px; margin-top:16px;">
-      <strong>Una stablecoin siempre tiene un emisor que puede congelarte.</strong> Si queres evitar esa dependencia, las monedas soberanas no tienen blacklist que consultar: <strong>PIVX</strong>, <strong>BCH</strong>, <strong>Firo</strong> <strong>XMR</strong> y <strong>LTC</strong>.
+    <p style="border-top:1px solid rgba(79,70,229,0.06); padding-top:16px; margin-top:16px;">
+      <strong>Una stablecoin siempre tiene un emisor que puede congelarte.</strong> Si queres evitar esa dependencia, las monedas soberanas no tienen blacklist que consultar: <strong>PIVX</strong>, <strong>BCH</strong>, <strong>Firo</strong>, <strong>XMR</strong> y <strong>LTC</strong>.
     </p>
     <p style="font-size:11px; opacity:0.7; margin-bottom:0;">Esto no es asesoramiento financiero. Es solo el patrón que muestran los datos.</p>
   </div>
 </div>
 
-  <script>
+<div class="modal-overlay" id="resultOverlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="resultClose" aria-label="Cerrar">✕</button>
+    <h2 id="resultTitle">Resultado</h2>
+    <div id="resultBody"></div>
+  </div>
+</div>
+
+<script>
 const TRONGRID_EVENTS = 'https://api.trongrid.io/v1/contracts/TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t/events';
 const USDT_TRON_CONTRACT = 'TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t';
 const TRONGRID_KEY = 'a9d4c385-3529-46a5-94b4-1d3adbc45978';
@@ -224,13 +565,36 @@ const infoBtn = document.getElementById('infoBtn');
 const infoOverlay = document.getElementById('infoOverlay');
 const infoClose = document.getElementById('infoClose');
 
+const resultOverlay = document.getElementById('resultOverlay');
+const resultClose = document.getElementById('resultClose');
+const resultTitle = document.getElementById('resultTitle');
+const resultBody = document.getElementById('resultBody');
+
 function openInfo() { infoOverlay.classList.add('open'); document.body.style.overflow = 'hidden'; }
 function closeInfo() { infoOverlay.classList.remove('open'); document.body.style.overflow = ''; }
 
 infoBtn.addEventListener('click', openInfo);
 infoClose.addEventListener('click', closeInfo);
 infoOverlay.addEventListener('click', (e) => { if (e.target === infoOverlay) closeInfo(); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && infoOverlay.classList.contains('open')) closeInfo(); });
+
+function openResult(title) {
+  resultTitle.textContent = title;
+  resultOverlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeResult() {
+  resultOverlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+resultClose.addEventListener('click', closeResult);
+resultOverlay.addEventListener('click', (e) => { if (e.target === resultOverlay) closeResult(); });
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    if (infoOverlay.classList.contains('open')) closeInfo();
+    if (resultOverlay.classList.contains('open')) closeResult();
+  }
+});
 
 const B58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
 function bytesToBase58(bytes) {
@@ -318,7 +682,7 @@ async function loadVelatorio(reset = false) {
       const addrLink = `${EXPLORER_QUERY}getaccount/${b58}`;
       return `
         <div class="event-row">
-          <span class="candle">🕯️</span>
+          <span class="candle">❄️</span>
           <span class="ev-addr"><a href="${addrLink}" target="_blank" rel="noopener" title="${b58}">${b58}</a></span>
           <span class="ev-meta">${date} · <a href="${txLink}" target="_blank" rel="noopener">tx ↗</a></span>
         </div>`;
@@ -332,7 +696,7 @@ async function loadVelatorio(reset = false) {
     listInfo.textContent = `${velatorioLoaded.length} eventos cargados (TronGrid en vivo)`;
     statTotal.textContent = formatNumber(velatorioLoaded.length);
   } catch (err) {
-    graveList.innerHTML = `<div class="empty-state" style="color: var(--grave-red-soft);">Error: ${err.message}</div>`;
+    graveList.innerHTML = `<div class="empty-state" style="color: var(--red-soft);">Error: ${err.message}</div>`;
     listInfo.textContent = 'Error';
   } finally {
     searchBtn.disabled = false;
@@ -421,8 +785,19 @@ async function checkRlusdTrustLine(address) {
   return { hasTrustLine: true, isFrozen: rlusdLine.freeze === true, balance: rlusdLine.balance || '0' };
 }
 
+function cardBorder(isBlocked) {
+  return isBlocked
+    ? 'border-top: 4px solid rgba(129, 140, 248, 0.45);'
+    : 'border-top: 4px solid var(--green);';
+}
+function badgeStyle(isBlocked) {
+  return isBlocked
+    ? 'color: var(--violet-soft); border-color: rgba(129, 140, 248, 0.4); background: rgba(79, 70, 229, 0.1);'
+    : 'color: var(--green); border-color: rgba(7, 135, 89, 0.3); background: rgba(7, 135, 89, 0.08);';
+}
+
 function renderIndividualResult(address, network, isBlocked, balance) {
-  const icon = isBlocked ? '🪦' : '🍀';
+  const icon = isBlocked ? '🔒' : '🍀';
   let explorerUrl = null;
   if (isBlocked) {
     explorerUrl = network === 'Tron'
@@ -432,85 +807,67 @@ function renderIndividualResult(address, network, isBlocked, balance) {
     explorerUrl = `${EXPLORER_QUERY}getaccount/${address}`;
   }
   const linkHtml = explorerUrl ? `<span><a href="${explorerUrl}" target="_blank" rel="noopener">Ver en Explorador ↗</a></span>` : '';
-  const cardStyle = isBlocked
-    ? 'border-top: 5px solid var(--grave-red); border-radius: 50% 50% 12px 12px / 70px 70px 12px 12px; padding: 60px 24px 24px 24px;'
-    : 'border-top: 3px solid var(--moss-soft); border-radius: 12px; padding: 16px 14px 14px 14px;';
-  const badgeStyle = isBlocked
-    ? 'color: var(--grave-red-soft); border-color: rgba(147, 197, 253, 0.3);'
-    : 'color: var(--moss-soft); border-color: var(--moss-soft);';
-  graveList.innerHTML = `
-    <div class="grave-card" style="${cardStyle}">
-      <div class="grave-header">
-        <span class="grave-address" title="${address}"><span class="tomb-icon">${icon}</span>${address}</span>
-        <span class="grave-badge" style="${badgeStyle}">${isBlocked ? 'BLOQUEADA' : 'LIMPIA'}</span>
+  resultBody.innerHTML = `
+    <div class="result-card" style="${cardBorder(isBlocked)}">
+      <div class="result-header">
+        <span class="result-address" title="${address}"><span class="tomb-icon">${icon}</span>${address}</span>
+        <span class="result-badge" style="${badgeStyle(isBlocked)}">${isBlocked ? 'BLOQUEADA' : 'LIMPIA'}</span>
       </div>
-      <div class="grave-details">
+      <div class="result-details">
         <span><strong>Red:</strong> ${network}</span>
         <span><strong>Saldo:</strong> ${balance} USDT</span>
         ${linkHtml}
       </div>
     </div>`;
-  listInfo.textContent = `1 resultado (${network})`;
-  statTotal.textContent = '1';
+  openResult(`Resultado · ${network}`);
 }
 
 async function renderEthAddress(address) {
-  graveList.innerHTML = '<div class="empty-state"><span class="spinner"></span> Consultando USDT y USDC...</div>';
+  resultBody.innerHTML = '<div class="empty-state"><span class="spinner"></span> Consultando USDT y USDC...</div>';
+  openResult('Resultado · Ethereum');
   const [usdtBl, usdtBal, usdcBl, usdcBal, usdcPaused] = await Promise.all([
     checkEthBlacklist(address), checkEthBalanceGeneric(USDT_ETH_CONTRACT, address, 4),
     checkUsdcBlacklist(address), checkEthBalanceGeneric(USDC_ETH_CONTRACT, address, 5), checkUsdcPaused()
   ]);
   const anyBlocked = usdtBl.isBlocked || usdcBl.isBlocked;
-  const icon = anyBlocked ? '🪦' : '🍀';
-  const cardStyle = anyBlocked
-    ? 'border-top: 5px solid var(--grave-red); border-radius: 50% 50% 12px 12px / 70px 70px 12px 12px; padding: 60px 24px 24px 24px;'
-    : 'border-top: 3px solid var(--moss-soft); border-radius: 12px; padding: 16px 14px 14px 14px;';
-  const statusBadge = (label, blocked, colorVar) => `<span class="grave-badge" style="color: ${colorVar}; border-color: ${colorVar};">${label}: ${blocked ? 'BLOQUEADO' : 'LIMPIO'}</span>`;
-  graveList.innerHTML = `
-    <div class="grave-card" style="${cardStyle}">
-      <div class="grave-header">
-        <span class="grave-address" title="${address}"><span class="tomb-icon">${icon}</span>${address}</span>
+  const icon = anyBlocked ? '🔒' : '🍀';
+  const statusBadge = (label, blocked, colorVar) => `<span class="result-badge" style="color: ${colorVar}; border-color: ${colorVar}; background: rgba(79,70,229,0.04);">${label}: ${blocked ? 'BLOQUEADO' : 'LIMPIO'}</span>`;
+  resultBody.innerHTML = `
+    <div class="result-card" style="${cardBorder(anyBlocked)}">
+      <div class="result-header">
+        <span class="result-address" title="${address}"><span class="tomb-icon">${icon}</span>${address}</span>
         <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px;">
-          ${statusBadge('USDT', usdtBl.isBlocked, 'var(--grave-red-soft)')}
-          ${statusBadge('USDC', usdcBl.isBlocked, 'var(--moss-soft)')}
+          ${statusBadge('USDT', usdtBl.isBlocked, 'var(--violet-soft)')}
+          ${statusBadge('USDC', usdcBl.isBlocked, 'var(--violet-soft)')}
         </div>
       </div>
-      <div class="grave-details">
+      <div class="result-details">
         <span><strong>USDT:</strong> ${usdtBal.balance} USDT ${usdtBl.isBlocked ? '🔒' : ''}</span>
         <span><strong>USDC:</strong> ${usdcBal.balance} USDC ${usdcBl.isBlocked ? '🔒' : ''}</span>
-        ${usdcPaused.paused ? '<span style="color:#f59e0b;"><strong>⚠️ USDC pausado globalmente</strong></span>' : ''}
+        ${usdcPaused.paused ? '<span style="color: var(--gold);"><strong>⚠️ USDC pausado globalmente</strong></span>' : ''}
         <span><a href="https://etherscan.io/address/${address}" target="_blank" rel="noopener">Ver en Etherscan ↗</a></span>
       </div>
     </div>`;
-  listInfo.textContent = `1 resultado (Ethereum · USDT + USDC)`;
-  statTotal.textContent = '1';
 }
 
 function renderRlusdResult(address, data) {
   const isBlocked = data.isFrozen;
-  const icon = isBlocked ? '🪦' : (data.hasTrustLine ? '🍀' : '👻');
-  const cardStyle = isBlocked
-    ? 'border-top: 5px solid var(--grave-red); border-radius: 50% 50% 12px 12px / 70px 70px 12px 12px; padding: 60px 24px 24px 24px;'
-    : 'border-top: 3px solid var(--moss-soft); border-radius: 12px; padding: 16px 14px 14px 14px;';
+  const icon = isBlocked ? '🔒' : (data.hasTrustLine ? '🍀' : '👻');
   const statusText = !data.hasTrustLine ? 'SIN TRUST LINE' : (isBlocked ? 'CONGELADA' : 'LIMPIA');
-  const badgeStyle = isBlocked
-    ? 'color: var(--grave-red-soft); border-color: rgba(147, 197, 253, 0.3);'
-    : 'color: var(--moss-soft); border-color: var(--moss-soft);';
-  graveList.innerHTML = `
-    <div class="grave-card" style="${cardStyle}">
-      <div class="grave-header">
-        <span class="grave-address" title="${address}"><span class="tomb-icon">${icon}</span>${address}</span>
-        <span class="grave-badge" style="${badgeStyle}">${statusText}</span>
+  resultBody.innerHTML = `
+    <div class="result-card" style="${cardBorder(isBlocked)}">
+      <div class="result-header">
+        <span class="result-address" title="${address}"><span class="tomb-icon">${icon}</span>${address}</span>
+        <span class="result-badge" style="${badgeStyle(isBlocked)}">${statusText}</span>
       </div>
-      <div class="grave-details">
+      <div class="result-details">
         <span><strong>Red:</strong> XRP Ledger (RLUSD)</span>
         <span><strong>Saldo RLUSD:</strong> ${data.balance}</span>
-        ${isBlocked ? '<span style="color:#f59e0b;"><strong>⚠️ Trust line congelada por el emisor</strong></span>' : ''}
+        ${isBlocked ? '<span style="color: var(--gold);"><strong>⚠️ Trust line congelada por el emisor</strong></span>' : ''}
         <span><a href="https://xrpscan.com/account/${address}" target="_blank" rel="noopener">Ver en XRPScan ↗</a></span>
       </div>
     </div>`;
-  listInfo.textContent = `1 resultado (XRPL · RLUSD)`;
-  statTotal.textContent = '1';
+  openResult('Resultado · XRPL');
 }
 
 async function runSearch(addr) {
@@ -530,8 +887,9 @@ async function runSearch(addr) {
       throw new Error('Dirección no válida. Debe empezar con T (Tron), 0x (Ethereum) o r (XRPL).');
     }
   } catch (err) {
-    graveList.innerHTML = `<div class="empty-state" style="color: var(--grave-red-soft);">Error: ${err.message}</div>`;
-    listInfo.textContent = 'Error';
+    resultBody.innerHTML = `
+      <div class="empty-state" style="color: var(--red-soft);">Error: ${err.message}</div>`;
+    openResult('Resultado · Error');
   } finally {
     searchBtn.disabled = false;
     isBusy = false;
@@ -546,7 +904,6 @@ searchBtn.addEventListener('click', () => {
 searchInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') searchBtn.click(); });
 
 loadVelatorio(true);
-
 </script>
 </body>
 </html>
