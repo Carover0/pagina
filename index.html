@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -47,7 +48,7 @@
 
         .hero-banner {
             width: 100%;
-            height: 150px;
+            height: 260px;
             border-radius: 16px;
             overflow: hidden;
             position: relative;
@@ -206,8 +207,28 @@
 
         .donation-note { color: #5a5348; font-size: 12px; margin-top: 10px; padding: 10px 12px; background: rgba(255, 255, 255, 0.02); border-radius: 8px; border: 1px solid rgba(79, 70, 229, 0.04); text-align: center; }
 
-        .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-        .card-full { grid-column: 1 / -1; }
+        /* ===== LAYOUT PRINCIPAL: 2 columnas ===== */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            align-items: start;
+        }
+        .col-left {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            min-width: 0;
+        }
+        .col-right {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        .col-right .card {
+            flex: 1;
+        }
+
         .card { background: rgba(255, 255, 255, 0.02); border-radius: 14px; border: 1px solid rgba(79, 70, 229, 0.08); padding: 24px 28px; backdrop-filter: blur(8px); transition: border-color 0.3s, transform 0.2s; min-width: 0; }
         .card:hover { border-color: rgba(79, 70, 229, 0.15); transform: translateY(-2px); }
 
@@ -235,6 +256,30 @@
         }
 
         .card-title .nav-links a:hover {
+            color: var(--violet-soft);
+            border-bottom-color: var(--violet-soft);
+        }
+
+        .tron-nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 4px 14px;
+            font-size: 12px;
+            margin-bottom: 16px;
+        }
+
+        .tron-nav-links a {
+            color: #6a6255;
+            text-decoration: none;
+            padding: 2px 0;
+            border-bottom: 2px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .tron-nav-links a:hover {
             color: var(--violet-soft);
             border-bottom-color: var(--violet-soft);
         }
@@ -287,10 +332,10 @@
         .vps-item { display: flex; align-items: center; gap: 12px; padding: 5px 0; min-width: 0; }
         .vps-item .label { color: #6a6255; font-size: 13px; min-width: 60px; }
         .vps-item .bar-track { flex: 1; height: 7px; background: rgba(255, 255, 255, 0.05); border-radius: 10px; overflow: hidden; min-width: 60px; }
-.vps-item .bar-fill { height: 100%; border-radius: 10px; transition: width 1s ease; background: var(--violet); }
-.vps-item .bar-fill.orange { background: var(--gold); }
-.vps-item .bar-fill.green { background: var(--green); }
-.vps-item .bar-fill.red { background: var(--red); }
+        .vps-item .bar-fill { height: 100%; border-radius: 10px; transition: width 1s ease; background: var(--violet); }
+        .vps-item .bar-fill.orange { background: var(--gold); }
+        .vps-item .bar-fill.green { background: var(--green); }
+        .vps-item .bar-fill.red { background: var(--red); }
 
         .vps-item .percent { color: #8a8275; font-size: 13px; min-width: 40px; text-align: right; }
         .vps-info { font-size: 13px; color: #5a5348; padding: 3px 0; }
@@ -298,55 +343,6 @@
         .vps-status-text { font-size: 13px; padding: 3px 0; }
         .vps-status-text.online { color: var(--green); }
         .vps-status-text.offline { color: var(--red-soft); }
-
-        .reactor-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
-        .reactor-item { background: rgba(255, 255, 255, 0.02); border-radius: 10px; padding: 16px 18px; border: 1px solid rgba(79, 70, 229, 0.04); min-width: 0; }
-        .reactor-item:hover { border-color: rgba(79, 70, 229, 0.1); }
-        .reactor-title { display: flex; align-items: center; gap: 10px; color: var(--violet-soft); font-size: 14px; margin-bottom: 10px; min-width: 0; flex-wrap: wrap; }
-        .reactor-title .status { margin-left: auto; font-size: 12px; }
-        .reactor-title .status.online { color: var(--green); }
-        .reactor-title .status.offline { color: var(--red-soft); }
-        .reactor-title .status.waiting { color: var(--gold); }
-
-        .metric-name { display: block; color: #6a6255; font-size: 12px; margin-bottom: 4px; }
-        .metric-name svg {
-            width: 16px;
-            height: 16px;
-            opacity: 0.7;
-            animation: pulse 2s infinite;
-        }
-        .bar-line { display: flex; align-items: center; gap: 9px; min-width: 0; }
-        .bar-line .progress-bar-bg {
-            flex: 1;
-            height: 8px;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 10px;
-            overflow: hidden;
-            position: relative;
-            border: 1px solid rgba(255, 255, 255, 0.02);
-            min-width: 60px;
-        }
-        .bar-line .progress-bar-fill {
-            height: 100%;
-            border-radius: 10px;
-            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-        }
-        .bar-line .progress-bar-fill.energy {
-            background: linear-gradient(90deg, var(--red), var(--red-soft));
-            box-shadow: 0 0 12px rgba(155, 28, 46, 0.5);
-        }
-        .bar-line .progress-bar-fill.bandwidth {
-            background: linear-gradient(90deg, var(--green), var(--green));
-            box-shadow: 0 0 12px rgba(0, 147, 147, 0.5);
-        }
-        .bar-line .percent { min-width: 38px; font-size: 12px; color: #8a8275; }
-        .reactor-info { font-size: 12px; color: #8a8275; margin-top: 3px; }
-        .reactor-detail { font-size: 11px; color: #5a5348; margin-top: 2px; }
-
-        .reactor-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(79, 70, 229, 0.04); font-size: 12px; color: #5a5348; }
-        .reactor-footer .val { color: var(--violet-soft); }
-        .reactor-footer .status-text { color: var(--green); }
 
         .footer { padding-top: 14px; border-top: 1px solid rgba(79, 70, 229, 0.06); font-size: 12px; color: #4a443a; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
         .footer a { color: #6a6255; text-decoration: none; transition: color 0.2s; cursor: pointer; }
@@ -386,9 +382,162 @@
                 inset 0 0 28px rgba(79, 70, 229, 0.05);
         }
 
+        .tron-buy-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .tron-avail-panel {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 147, 147, 0.06);
+            border: 1px solid rgba(0, 147, 147, 0.2);
+            border-radius: 8px;
+            padding: 5px 12px;
+            margin-left: auto;
+        }
+        .tron-avail-label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #6a6255;
+            font-size: 10px;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+        .tron-avail-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--teal);
+            box-shadow: 0 0 8px rgba(0, 147, 147, 0.6);
+            animation: pulse 2s infinite;
+        }
+        .tron-avail-value {
+            color: var(--teal);
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        .tron-buy-header h2 {
+            color: var(--violet-soft);
+            font-size: 17px;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+        .tron-buy-header p {
+            color: #8a8275;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .tron-step-label {
+            color: #b0a897;
+            font-size: 12px;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .tron-step-label strong {
+            color: var(--violet-soft);
+        }
+
+        .tron-energy-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .tron-energy-btn {
+            flex: 1 1 200px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(79, 70, 229, 0.12);
+            border-radius: 10px;
+            padding: 12px 14px;
+            color: #b0a897;
+            font-family: 'Lucida Console', monospace;
+            font-size: 12px;
+            line-height: 1.5;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+        }
+        .tron-energy-btn:hover {
+            border-color: rgba(79, 70, 229, 0.3);
+            background: rgba(79, 70, 229, 0.04);
+        }
+        .tron-energy-btn.active {
+            border-color: var(--teal);
+            background: rgba(0, 147, 147, 0.08);
+            color: #f5ede4;
+            box-shadow: 0 0 14px rgba(0, 147, 147, 0.15);
+        }
+        .tron-energy-btn .price {
+            color: var(--violet-soft);
+            font-size: 11px;
+        }
+        .tron-energy-btn.active .price {
+            color: var(--teal);
+        }
+
+        .tron-payment-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(79, 70, 229, 0.06);
+            border-radius: 10px;
+            padding: 16px;
+        }
+        .tron-qr-container {
+            width: 140px;
+            height: 140px;
+            flex-shrink: 0;
+            background: #fff;
+            border-radius: 8px;
+            padding: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .tron-qr-container img { width: 100%; height: 100%; object-fit: contain; }
+        .tron-address-info { flex: 1; min-width: 200px; }
+        .tron-address-label { color: #6a6255; font-size: 11px; letter-spacing: 0.5px; margin-bottom: 6px; }
+        .tron-address-text {
+            color: var(--violet-soft);
+            font-size: 13px;
+            word-break: break-all;
+            cursor: pointer;
+            padding: 6px 0;
+            line-height: 1.5;
+            transition: color 0.2s;
+        }
+        .tron-address-text:hover { color: #818cf8; }
+        .tron-btn-copy {
+            margin-top: 6px;
+            background: rgba(79, 70, 229, 0.08);
+            border: 1px solid rgba(79, 70, 229, 0.2);
+            color: var(--violet-soft);
+            font-family: 'Lucida Console', monospace;
+            font-size: 11px;
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .tron-btn-copy:hover { background: rgba(79, 70, 229, 0.15); border-color: rgba(79, 70, 229, 0.35); }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
         @media (max-width: 1024px) {
             .card-grid { grid-template-columns: 1fr; }
-            .reactor-grid { grid-template-columns: 1fr; }
+            .col-right .card { flex: none; }
         }
 
         @media (max-width: 768px) {
@@ -402,7 +551,6 @@
             .donation-addr { padding: 4px 8px; gap: 4px 8px; }
             .donation-addr .coin-icon { width: 24px; height: 24px; }
             .donation-addr .address { font-size: 12px; }
-            .reactor-item { padding: 12px 14px; }
             .node-item .node-name a { font-size: 14px; }
             .node-item .node-stats { font-size: 11px; }
             .service-badge { font-size: 10px; padding: 1px 8px; }
@@ -417,6 +565,10 @@
             .firo2-image { flex: 0 0 auto; width: 100%; max-width: 220px; margin: 0 auto; }
             .firo2-image img { max-height: 280px; }
             .firo2-content .firo-modal-stats { grid-template-columns: 1fr; }
+            .tron-payment-box { flex-direction: column; align-items: flex-start; }
+            .tron-qr-container { width: 120px; height: 120px; }
+            .tron-avail-panel { margin-left: 0; }
+            .tron-nav-links { font-size: 11px; }
         }
 
         @media (max-width: 480px) {
@@ -425,6 +577,7 @@
             .card { padding: 14px 12px; border-radius: 10px; }
             .card-title { font-size: 14px; margin-bottom: 12px; padding-bottom: 8px; }
             .card-title .nav-links { font-size: 10px; gap: 2px 10px; }
+            .tron-nav-links { font-size: 10px; gap: 2px 10px; }
             .node-item { padding: 5px 0; gap: 8px; }
             .node-item .coin-icon { width: 28px; height: 28px; }
             .node-item .node-name a { font-size: 13px; }
@@ -440,14 +593,14 @@
             .donation-addr .coin-name { font-size: 11px; min-width: 44px; }
             .donation-addr .address { font-size: 11px; }
             .donation-addr .copy-hint { font-size: 10px; }
-            .reactor-item { padding: 10px 12px; }
-            .reactor-title { font-size: 13px; }
-            .bar-line .progress-bar-bg { height: 7px; }
-            .bar-line .percent { font-size: 11px; min-width: 30px; }
-            .reactor-info { font-size: 11px; }
-            .reactor-footer { font-size: 11px; }
             .footer { font-size: 11px; flex-direction: column; text-align: center; }
             .firo-modal-stats { grid-template-columns: 1fr; }
+            .tron-qr-container { width: 100px; height: 100px; }
+            .tron-energy-btn { flex: 1 1 100%; }
+            .tron-avail-value { font-size: 12px; }
+            .tron-avail-panel { padding: 4px 8px; }
+            #modal-about .layout-image { width: 100%; }
+            #modal-about .layout-image img { max-height: 220px; }
         }
 
         @media (min-width: 1920px) {
@@ -467,160 +620,174 @@
 
         <div class="card-grid">
 
-            <div class="card">
-                <div class="card-title">FULL NODOS <span class="count">· 3</span></div>
+            <div class="col-left">
 
-                <div class="node-item">
-                    <div class="coin-icon"><img src="assets/firo.png" alt="Firo"></div>
-                    <div class="node-info">
-                        <div class="node-name">
-                            <a href="https://carover0.github.io/pagina/firo-nodo.html">FIRO</a>
-                            <span class="status online">MASTERNODO</span>
-                            <span class="status online" id="firo-status">ONLINE</span>
-                            <span class="service-badge" id="svc-firo-lightwallet-badge">Lightwallet: verificando…</span>
-                        </div>
-                        <div class="node-stats">
-                            <span>Height: <span class="val" id="firo-height">—</span></span>
-                            <span>Peers: <span class="val" id="firo-peers">—</span></span>
-                            <span>Mempool: <span class="val" id="firo-mempool">—</span></span>
-                            <span>Ver: <span class="val" id="firo-version">—</span></span>
-                        </div>
-                        <div class="node-links"><span class="bullet">■</span>
-                            <a href="https://carover0.github.io/pagina/firo-masternodos.html">[MASTERNODOS]</a>
-                            <a href="https://carover0.github.io/pagina/firo-nombres.html">[NAMES]</a>
-                            <a href="https://carover0.github.io/pagina/firo-explorer.html">[EXPLORADOR]</a>
-                            <a href="https://carover0.github.io/pagina/firo-consola.html">[CONSOLA]</a>
+                <div class="card">
+                    <div class="card-title">FULL NODOS <span class="count">· 3</span></div>
+
+                    <div class="node-item">
+                        <div class="coin-icon"><img src="assets/firo.png" alt="Firo"></div>
+                        <div class="node-info">
+                            <div class="node-name">
+                                <a href="https://carover0.github.io/pagina/firo-nodo.html">FIRO</a>
+                                <span class="status online">MASTERNODO</span>
+                                <span class="status online" id="firo-status">ONLINE</span>
+                                <span class="service-badge" id="svc-firo-lightwallet-badge">Lightwallet: verificando…</span>
+                            </div>
+                            <div class="node-stats">
+                                <span>Height: <span class="val" id="firo-height">—</span></span>
+                                <span>Peers: <span class="val" id="firo-peers">—</span></span>
+                                <span>Mempool: <span class="val" id="firo-mempool">—</span></span>
+                                <span>Ver: <span class="val" id="firo-version">—</span></span>
+                            </div>
+                            <div class="node-links"><span class="bullet">■</span>
+                                <a href="https://carover0.github.io/pagina/firo-masternodos.html">[MASTERNODOS]</a>
+                                <a href="https://carover0.github.io/pagina/firo-nombres.html">[NAMES]</a>
+                                <a href="https://carover0.github.io/pagina/firo-explorer.html">[EXPLORADOR]</a>
+                                <a href="https://carover0.github.io/pagina/firo-consola.html">[CONSOLA]</a>
+                            </div>
                         </div>
                     </div>
+
+                    <div class="node-item">
+                        <div class="coin-icon"><img src="assets/firo.png" alt="Firo"></div>
+                        <div class="node-info">
+                            <div class="node-name">
+                                <a onclick="openFiroModal()" style="cursor:pointer;">FIRO</a>
+                                <span class="status online" id="firo2-status">ONLINE</span>
+                            </div>
+                            <div class="node-stats">
+                                <span>Height: <span class="val" id="firo2-height">—</span></span>
+                                <span>Peers: <span class="val" id="firo2-peers">—</span></span>
+                                <span>Mempool: <span class="val" id="firo2-mempool">—</span></span>
+                                <span>Ver: <span class="val" id="firo2-version">—</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="node-item">
+                        <div class="coin-icon"><img src="assets/pivx.png" alt="PIVX"></div>
+                        <div class="node-info">
+                            <div class="node-name">
+                                <a href="https://carover0.github.io/pagina/pivx-nodo.html">PIVX</a>
+                                <span class="status online" id="pivx-status">ONLINE</span>
+                                <span class="service-badge" id="svc-pivx-coldstake-badge">Cold Staking: verificando…</span>
+                            </div>
+                            <div class="node-stats">
+                                <span>Height: <span class="val" id="pivx-height">—</span></span>
+                                <span>Peers: <span class="val" id="pivx-peers">—</span></span>
+                                <span>Mempool: <span class="val" id="pivx-mempool">—</span></span>
+                                <span>Ver: <span class="val" id="pivx-version">—</span></span>
+                            </div>
+                            <div class="node-links"><span class="bullet">■</span>
+                                <a href="https://carover0.github.io/pagina/pivx-explorer.html">[EXPLORADOR]</a>
+                                <a href="https://carover0.github.io/pagina/pivx-consola.html">[CONSOLA]</a>
+                                <a href="https://carover0.github.io/pagina/pivx-stakers.html">[STAKING]</a>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
 
-                <div class="node-item">
-                    <div class="coin-icon"><img src="assets/firo.png" alt="Firo"></div>
-                    <div class="node-info">
-                        <div class="node-name">
-                            <a onclick="openFiroModal()" style="cursor:pointer;">FIRO</a>
-                            <span class="status online" id="firo2-status">ONLINE</span>
-                        </div>
-                        <div class="node-stats">
-                            <span>Height: <span class="val" id="firo2-height">—</span></span>
-                            <span>Peers: <span class="val" id="firo2-peers">—</span></span>
-                            <span>Mempool: <span class="val" id="firo2-mempool">—</span></span>
-                            <span>Ver: <span class="val" id="firo2-version">—</span></span>
-                        </div>
-                    </div>
-                </div>
+                <div class="card">
+                    <div class="card-title">INFRAESTRUCTURA VPS</div>
 
-                <div class="node-item">
-                    <div class="coin-icon"><img src="assets/pivx.png" alt="PIVX"></div>
-                    <div class="node-info">
-                        <div class="node-name">
-                            <a href="https://carover0.github.io/pagina/pivx-nodo.html">PIVX</a>
-                            <span class="status online" id="pivx-status">ONLINE</span>
-                            <span class="service-badge" id="svc-pivx-coldstake-badge">Cold Staking: verificando…</span>
-                        </div>
-                        <div class="node-stats">
-                            <span>Height: <span class="val" id="pivx-height">—</span></span>
-                            <span>Peers: <span class="val" id="pivx-peers">—</span></span>
-                            <span>Mempool: <span class="val" id="pivx-mempool">—</span></span>
-                            <span>Ver: <span class="val" id="pivx-version">—</span></span>
-                        </div>
-                        <div class="node-links"><span class="bullet">■</span>
-                            <a href="https://carover0.github.io/pagina/pivx-explorer.html">[EXPLORADOR]</a>
-                            <a href="https://carover0.github.io/pagina/pivx-consola.html">[CONSOLA]</a>
-                            <a href="https://carover0.github.io/pagina/pivx-stakers.html">[STAKING]</a>
-                        </div>
+                    <div class="vps-item">
+                        <span class="label">CPU</span>
+                        <div class="bar-track"><div class="bar-fill" id="cpu-bar" style="width:0%"></div></div>
+                        <span class="percent" id="cpu-percent">—</span>
                     </div>
+
+                    <div class="vps-item">
+                        <span class="label">RAM</span>
+                        <div class="bar-track"><div class="bar-fill" id="ram-bar" style="width:0%"></div></div>
+                        <span class="percent" id="ram-percent">—</span>
+                    </div>
+
+                    <div class="vps-item">
+                        <span class="label">DISK</span>
+                        <div class="bar-track"><div class="bar-fill" id="disk-bar" style="width:0%"></div></div>
+                        <span class="percent" id="disk-percent">—</span>
+                    </div>
+
+                    <div class="vps-info">
+                        Uptime: <span class="val" id="vps-uptime">—</span>
+                    </div>
+
+                    <div class="vps-info">
+                        Last update: <span class="val" id="vps-update">—</span>
+                    </div>
+
+                    <div class="vps-status-text online" id="vps-status">ALL SYSTEMS OPERATIONAL</div>
                 </div>
 
             </div>
 
-            <div class="card">
-                <div class="card-title">INFRAESTRUCTURA VPS</div>
+            <div class="col-right">
 
-                <div class="vps-item">
-                    <span class="label">CPU</span>
-                    <div class="bar-track"><div class="bar-fill" id="cpu-bar" style="width:0%"></div></div>
-                    <span class="percent" id="cpu-percent">—</span>
-                </div>
+                <div class="card">
+                    <div class="card-title">
+                        <img src="assets/tron.png" alt="Tron" style="height:30px;width:30px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(79,70,229,0.2));">
+                        TRON
+                        <div class="tron-avail-panel" id="tron-avail-panel">
+                            <div class="tron-avail-label">
+                                <div class="tron-avail-dot"></div>
+                                <span>DISPONIBLE</span>
+                            </div>
+                            <div class="tron-avail-value" id="tron-avail-value">Consultando...</div>
+                        </div>
+                    </div>
 
-                <div class="vps-item">
-                    <span class="label">RAM</span>
-                    <div class="bar-track"><div class="bar-fill" id="ram-bar" style="width:0%"></div></div>
-                    <span class="percent" id="ram-percent">—</span>
-                </div>
-
-                <div class="vps-item">
-                    <span class="label">DISK</span>
-                    <div class="bar-track"><div class="bar-fill" id="disk-bar" style="width:0%"></div></div>
-                    <span class="percent" id="disk-percent">—</span>
-                </div>
-
-                <div class="vps-info">
-                    Uptime: <span class="val" id="vps-uptime">—</span>
-                </div>
-
-                <div class="vps-info">
-                    Last update: <span class="val" id="vps-update">—</span>
-                </div>
-
-                <div class="vps-status-text online" id="vps-status">ALL SYSTEMS OPERATIONAL</div>
-            </div>
-
-            <div class="card card-full">
-                <div class="card-title">
-                    <img src="assets/tron.png" alt="Tron" style="height:30px;width:30px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(79,70,229,0.2));">
-                    TRON
-                    <nav class="nav-links">
+                    <nav class="tron-nav-links">
                         <a href="https://carover0.github.io/pagina/texplorer">[TEXPLORER]</a>
                         <a href="https://carover0.github.io/pagina/txghost">[TXGHOST]</a>
                         <a href="https://carover0.github.io/pagina/cementerio">[CEMENTERIO DE ESTABLES]</a>
-                        <a href="https://caca-energia.github.io/caca-energia/">[CACA-ENERGIA]</a>
+                        <a href="https://caca-energia.online">[CACA-ENERGIA]</a>
                     </nav>
-                    <span class="count" id="global-status" style="color:var(--green);font-size:12px;">INICIALIZANDO...</span>
-                </div>
 
-                <div class="reactor-grid">
-                    <div class="reactor-item">
-                        <div class="reactor-title">
-                            <div class="title-left">
-                                <span>RECURSOS</span>
-                            </div>
-                            <span class="status waiting" id="tron-status">CONECTANDO...</span>
+                    <div class="tron-buy-wrap">
+
+                        <div class="tron-buy-header">
+                            <h2>COMPRAR ENERGÍA TRON</h2>
+                            <p>Envía el monto exacto a la dirección.<br>La energía se envía automáticamente a tu wallet.</p>
                         </div>
 
-                        <span class="metric-name">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-                            ENERGÍA BRUTA
-                        </span>
-                        <div class="bar-line">
-                            <div class="progress-bar-bg">
-                                <div class="progress-bar-fill energy" id="tron-energy-bar" style="width:0%"></div>
+                        <div>
+                            <span class="tron-step-label">1. Selecciona el paquete:</span>
+                            <div class="tron-energy-options">
+                                <button class="tron-energy-btn active" onclick="selectTronEnergy(65000, 3.0, this)">
+                                    1 envío ≈65K ⚡<br>
+                                    <span class="price">3 TRX (15 min)</span>
+                                </button>
+                                <button class="tron-energy-btn" onclick="selectTronEnergy(131000, 6.0, this)">
+                                    2 envíos ≈131K ⚡<br>
+                                    <span class="price">6 TRX (15 min)</span>
+                                </button>
                             </div>
-                            <span class="percent" id="tron-energy-percent">—</span>
                         </div>
-                        <div class="reactor-info" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
-                            <span id="tron-energy-total">—</span>
-                            <span id="tron-energy-detail" class="reactor-detail" style="margin-top: 0;"></span>
-                        </div>
-                        <span class="metric-name" style="margin-top: 25px; display: block;">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 14 0M1.5 9.5a15 15 0 0 1 21 0"/></svg>
-                            BANDWIDTH
-                        </span>
-                        <div class="bar-line">
-                            <div class="progress-bar-bg">
-                                <div class="progress-bar-fill bandwidth" id="tron-bandwidth-bar" style="width:0%"></div>
+
+                        <div>
+                            <span class="tron-step-label">
+                                2. Envía <strong id="tron-display-price">3 TRX</strong> desde la wallet que quiere recibir la energía:
+                            </span>
+                            <div class="tron-payment-box">
+                                <div class="tron-qr-container">
+                                    <img src="assets/qr.png" alt="QR de pago">
+                                </div>
+                                <div class="tron-address-info">
+                                    <div class="tron-address-label">DIRECCIÓN DE DEPÓSITO</div>
+                                    <div class="tron-address-text" onclick="copyTronAddress()">
+                                        TW5qSKi495QJRQWz8UBNWdgLkUQgiHd3KD
+                                    </div>
+                                    <button class="tron-btn-copy" onclick="copyTronAddress()">Copiar Dirección</button>
+                                </div>
                             </div>
-                            <span class="percent" id="tron-bandwidth-percent">—</span>
                         </div>
-                        <div class="reactor-info" id="tron-bandwidth-total">—</div>
+
                     </div>
+
                 </div>
 
-                <div class="reactor-footer">
-                    <span>⏱ <span class="val" id="last-update">—</span></span>
-                    <span>siguiente: <span class="val" id="update-timer">30s</span></span>
-                    <span class="status-text" id="global-status-text">🟢 SISTEMA OPERATIVO</span>
-                </div>
             </div>
 
         </div>
@@ -797,40 +964,46 @@
                 <span class="icon">❤️</span> QUIÉN SOY
             </div>
             <div class="modal-body">
-                <div class="layout-text">
-                    <div class="desc">
-                        Soy <span class="highlight">Caro</span>... desarrolladora independiente, enfocada en tecnología blockchain, infraestructura y herramientas de código abierto.
+                <div class="layout-with-image">
+                    <div class="layout-image" style="width: 260px;">
+                        <img src="assets/yo.png" alt="Quién soy"
+                            style="width: 100%; height: auto; max-height: 540px; object-fit: contain; border-radius: 12px; border: 1px solid rgba(79,70,229,0.15);">
                     </div>
+                    <div class="layout-text">
+                        <div class="desc">
+                            Soy <span class="highlight">Caro</span>... desarrolladora independiente, enfocada en tecnología blockchain, infraestructura y herramientas de código abierto.
+                        </div>
 
-                    <div class="desc">
-                        Trabajo principalmente con <span class="highlight">Python, JavaScript, PHP y tecnologías web</span>.
-                    </div>
+                        <div class="desc">
+                            Trabajo principalmente con <span class="highlight">Python, JavaScript, PHP y tecnologías web</span>.
+                        </div>
 
-                    <div class="divider"></div>
+                        <div class="divider"></div>
 
-                    <div class="desc">
-                        <span class="highlight">▸ ENFOQUE</span>
-                    </div>
+                        <div class="desc">
+                            <span class="highlight">▸ ENFOQUE</span>
+                        </div>
 
-                    <ul class="feature-list">
-                        <li><span class="check">•</span> Sistemas <span class="highlight">UTXO</span>, privacidad financiera y descentralización.</li>
-                        <li><span class="check">•</span> Herramientas propias para consulta, monitorización y análisis de datos <span class="highlight">on-chain</span>.</li>
-                        <li><span class="check">•</span> Administración de nodos y servicios independientes, priorizando la <span class="highlight">conexión directa</span> con las redes.</li>
-                        <li><span class="check">•</span> Comprensión de la arquitectura de cada sistema, sus dependencias y sus mecanismos.</li>
-                        <li><span class="check">•</span> Autocustodia, transparencia técnica y <span class="highlight">reducción de intermediarios</span>.</li>
-                    </ul>
+                        <ul class="feature-list">
+                            <li><span class="check">•</span> Sistemas <span class="highlight">UTXO</span>, privacidad financiera y descentralización.</li>
+                            <li><span class="check">•</span> Herramientas propias para consulta, monitorización y análisis de datos <span class="highlight">on-chain</span>.</li>
+                            <li><span class="check">•</span> Administración de nodos y servicios independientes, priorizando la <span class="highlight">conexión directa</span> con las redes.</li>
+                            <li><span class="check">•</span> Comprensión de la arquitectura de cada sistema, sus dependencias y sus mecanismos.</li>
+                            <li><span class="check">•</span> Autocustodia, transparencia técnica y <span class="highlight">reducción de intermediarios</span>.</li>
+                        </ul>
 
-                    <div class="desc" style="margin-top:10px;">
-                        <span class="highlight">▸ PROYECTOS</span><br>
-                        Trabajo con proyectos vinculados a <span class="highlight">Bitcoin, Bitcoin Cash, Litecoin, Firo, Tron y PIVX</span>. Mis desarrollos son proyectos personales, orientados a la utilidad, la simplicidad y la independencia tecnológica.
-                    </div>
+                        <div class="desc" style="margin-top:10px;">
+                            <span class="highlight">▸ PROYECTOS</span><br>
+                            Trabajo con proyectos vinculados a <span class="highlight">Bitcoin, Bitcoin Cash, Litecoin, Firo, Tron y PIVX</span>. Mis desarrollos son proyectos personales, orientados a la utilidad, la simplicidad y la independencia tecnológica.
+                        </div>
 
-                    <div class="desc" style="margin-top:10px;">
-                        Creo en <span class="highlight">construir, experimentar y verificar</span> antes que depender de soluciones de terceros.
-                    </div>
-                    <div><br></div>
-                    <div class="desc" style="margin-top:8px;">
-                        <a href="https://medium.com/@SchoolOnChain/entrevista-con-c%CE%B4rov%CF%83r0-d06b24b7251d" target="_blank" rel="noopener" style="color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(0,147,147,0.4);padding-bottom:2px;">→ Leer la entrevista que me realizo TRONSCHOOL</a>
+                        <div class="desc" style="margin-top:10px;">
+                            Creo en <span class="highlight">construir, experimentar y verificar</span> antes que depender de soluciones de terceros.
+                        </div>
+                        <div><br></div>
+                        <div class="desc" style="margin-top:8px;">
+                            <a href="https://medium.com/@SchoolOnChain/entrevista-con-c%CE%B4rov%CF%83r0-d06b24b7251d" target="_blank" rel="noopener" style="color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(0,147,147,0.4);padding-bottom:2px;">→ Leer la entrevista que me realizo TRONSCHOOL</a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -887,6 +1060,10 @@
                 } catch (_) {}
                 document.body.removeChild(ta);
             });
+        }
+
+        function copyTronAddress() {
+            copyAddress('TW5qSKi495QJRQWz8UBNWdgLkUQgiHd3KD', 'TRON');
         }
 
         function $(id) { return document.getElementById(id); }
@@ -1046,11 +1223,6 @@
             }
         }
 
-        const TRONSCAN_KEY = 'eba0f317-25ee-4027-bff9-a692fecbd85f';
-        const R1_ADDRESS = 'TS1k7yVS6PLNRP3xSms65YVa5sARj2JgVd';
-        const R2_ADDRESS = 'TN8tyafAodF5Yez4yuKv6QqvycQoMPYt2D';
-        const UPDATE_INTERVAL = 30000;
-
         function formatNumInt(num) {
             if (num === undefined || num === null || isNaN(num) || num === 0) return '0';
             if (num >= 1e9) return (num / 1e9).toFixed(2) + 'B';
@@ -1059,129 +1231,33 @@
             return Math.round(num).toString();
         }
 
-        function setProgressBar(barId, available, total) {
-            const bar = document.getElementById(barId);
-            if (!bar) return 0;
-            const percent = total > 0 ? Math.min(100, Math.round((available / total) * 100)) : 0;
-            bar.style.width = percent + '%';
-            return percent;
+        function selectTronEnergy(energy, price, btn) {
+            document.querySelectorAll('.tron-energy-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const priceEl = document.getElementById('tron-display-price');
+            if (priceEl) priceEl.textContent = price + ' TRX';
         }
 
-        function safeValue(val, defaultValue = 0) {
-            if (val === undefined || val === null || isNaN(val)) return defaultValue;
-            return val;
-        }
+        async function updateTronAvailability() {
+            const el = document.getElementById('tron-avail-value');
+            if (!el) return;
 
-        async function getDelegatedResources(address, resourceType = 2) {
-            let allDelegations = [];
-            let start = 0;
-            const limit = 100;
-            let hasMore = true;
-
-            while (hasMore) {
-                const url = `https://apilist.tronscan.org/api/account/resourcev2?address=${address}&start=${start}&limit=${limit}&type=2&resourceType=${resourceType}`;
-                const response = await fetch(url, { headers: { 'TRON-PRO-API-KEY': TRONSCAN_KEY } });
-                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-                const data = await response.json();
-                if (data.data && data.data.length > 0) {
-                    allDelegations = allDelegations.concat(data.data);
-                    start += limit;
-                    if (start >= data.total) hasMore = false;
-                } else {
-                    hasMore = false;
-                }
-            }
-
-            let totalDelegatedEnergy = 0;
-            allDelegations.forEach(item => {
-                totalDelegatedEnergy += safeValue(item.resourceValue);
-            });
-
-            return { total: totalDelegatedEnergy, count: allDelegations.length };
-        }
-
-        async function fetchReactorRaw(address) {
-            const urlDetail = `https://apilist.tronscan.org/api/accountv2?address=${address}`;
-            const responseDetail = await fetch(urlDetail, { headers: { 'TRON-PRO-API-KEY': TRONSCAN_KEY } });
-            if (!responseDetail.ok) throw new Error(`HTTP error! status: ${responseDetail.status}`);
-            const data = await responseDetail.json();
-
-            const delegatedData = await getDelegatedResources(address, 2);
-            const totalDelegatedEnergy = delegatedData.total;
-
-            const get = (field) => safeValue(data[field]);
-
-            const selfEnergyV2 = get('frozenForEnergyV2Value');
-            const selfEnergyV1 = get('frozenForEnergyValue');
-            const selfEnergyTotal = selfEnergyV2 + selfEnergyV1;
-
-            const acquiredEnergyV2 = get('acquiredDelegatedFrozenV2BalanceForEnergyValue');
-            const acquiredEnergyV1 = get('acquiredDelegatedFrozenBalanceForEnergyValue');
-            const acquiredEnergyTotal = acquiredEnergyV2 + acquiredEnergyV1;
-
-            return {
-                energiaBruta: selfEnergyTotal + acquiredEnergyTotal + totalDelegatedEnergy,
-                energyDisponible: get('totalEnergyRemaining'),
-                totalNet: get('totalNet'),
-                netRemaining: get('totalNetRemaining'),
-                selfEnergyTotal,
-                acquiredEnergyTotal,
-                delegatedEnergy: totalDelegatedEnergy,
-                delegatedCount: delegatedData.count
-            };
-        }
-
-        async function fetchReactorData() {
             try {
-                const results = await Promise.all([
-                    fetchReactorRaw(R1_ADDRESS),
-                    fetchReactorRaw(R2_ADDRESS)
-                ]);
+                const r = await fetch('https://carover0.xyz/api/tron/caca/stock.php', { cache: 'no-store' });
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                const d = await r.json();
 
-                const sum = (key) => results.reduce((acc, r) => acc + r[key], 0);
+                const row15m = (d.durations || []).find(x => x.duration_key === '15min');
+                const energy = row15m ? Number(row15m.available) : 0;
 
-                const energiaBruta = sum('energiaBruta');
-                const energyDisponible = sum('energyDisponible');
-                const totalNet = sum('totalNet');
-                const netRemaining = sum('netRemaining');
-                const selfEnergyTotal = sum('selfEnergyTotal');
-                const acquiredEnergyTotal = sum('acquiredEnergyTotal');
-                const delegatedEnergy = sum('delegatedEnergy');
-                const delegatedCount = sum('delegatedCount');
-
-                const energyPercent = setProgressBar('tron-energy-bar', energyDisponible, energiaBruta);
-                $('tron-energy-percent').textContent = energiaBruta > 0 ? `${energyPercent}%` : '0%';
-                $('tron-energy-total').textContent =
-                    `${formatNumInt(energiaBruta)} BRUTA · ${formatNumInt(energyDisponible)} DISPONIBLE`;
-
-                let detailParts = [];
-                if (selfEnergyTotal > 0) detailParts.push(`Actual: ${formatNumInt(selfEnergyTotal)}`);
-                if (acquiredEnergyTotal > 0) detailParts.push(`Recibido: ${formatNumInt(acquiredEnergyTotal)}`);
-                if (delegatedEnergy > 0) detailParts.push(`Delegado: ${formatNumInt(delegatedEnergy)} (${delegatedCount} destinos)`);
-                $('tron-energy-detail').textContent = detailParts.length > 0 ? detailParts.join(' · ') : 'Sin staking activo';
-
-                const bandwidthPercent = setProgressBar('tron-bandwidth-bar', netRemaining, totalNet);
-                $('tron-bandwidth-percent').textContent = totalNet > 0 ? `${bandwidthPercent}%` : '0%';
-                $('tron-bandwidth-total').textContent =
-                    `${formatNumInt(totalNet)} BRUTA · ${formatNumInt(netRemaining)} DISPONIBLE`;
-
-                $('tron-status').textContent = '✅ ONLINE';
-                $('tron-status').className = 'status online';
-
-                return { success: true };
+                if (energy > 0) {
+                    el.textContent = '⚡ ' + formatNumInt(energy) + ' ENERGY';
+                } else {
+                    el.textContent = 'Sin energía disponible';
+                }
             } catch (e) {
-                $('tron-status').textContent = '⚠️ OFFLINE';
-                $('tron-status').className = 'status offline';
-                return { success: false };
+                el.textContent = '—';
             }
-        }
-
-        let countdown = UPDATE_INTERVAL / 1000;
-        let timerInterval = null;
-
-        function updateTimerDisplay() {
-            const timerElement = document.getElementById('update-timer');
-            if (timerElement) timerElement.textContent = countdown + 's';
         }
 
         document.addEventListener('keydown', function (e) {
@@ -1194,68 +1270,18 @@
             }
         });
 
-        function startCountdown() {
-            countdown = UPDATE_INTERVAL / 1000;
-            updateTimerDisplay();
-            if (timerInterval) clearInterval(timerInterval);
-            timerInterval = setInterval(() => {
-                countdown--;
-                if (countdown <= 0) countdown = UPDATE_INTERVAL / 1000;
-                updateTimerDisplay();
-            }, 1000);
-        }
-
-        let isUpdating = false;
-
-        async function updateReactors() {
-            if (isUpdating) return;
-            isUpdating = true;
-            const statusText = document.getElementById('global-status-text');
-            const globalStatus = document.getElementById('global-status');
-            statusText.textContent = '🔄 ACTUALIZANDO...';
-            statusText.style.color = 'var(--gold)';
-            globalStatus.textContent = 'ACTUALIZANDO...';
-            globalStatus.style.color = 'var(--gold)';
-
-            try {
-                const res = await fetchReactorData();
-
-                document.getElementById('last-update').textContent = new Date().toLocaleTimeString();
-                if (res.success) {
-                    statusText.textContent = '🟢 SISTEMA OPERATIVO';
-                    statusText.style.color = 'var(--green)';
-                    globalStatus.textContent = 'OPERATIVO';
-                    globalStatus.style.color = 'var(--green)';
-                } else {
-                    statusText.textContent = '⚠️ ERROR PARCIAL';
-                    statusText.style.color = 'var(--red-soft)';
-                    globalStatus.textContent = 'ERROR';
-                    globalStatus.style.color = 'var(--red-soft)';
-                }
-                startCountdown();
-            } catch (error) {
-                statusText.textContent = '⚠️ ERROR DE ACTUALIZACIÓN';
-                statusText.style.color = 'var(--red-soft)';
-                globalStatus.textContent = 'ERROR';
-                globalStatus.style.color = 'var(--red-soft)';
-            } finally {
-                isUpdating = false;
-            }
-        }
-
-        async function initReactors() {
-            await updateReactors();
-            setInterval(updateReactors, UPDATE_INTERVAL);
-        }
-
         window.openModal = openModal;
         window.closeModal = closeModal;
         window.copyAddress = copyAddress;
+        window.copyTronAddress = copyTronAddress;
         window.openFiroModal = openFiroModal;
+        window.selectTronEnergy = selectTronEnergy;
 
         updateStatus();
         setInterval(updateStatus, 30000);
-        initReactors();
+
+        updateTronAvailability();
+        setInterval(updateTronAvailability, 30000);
     </script>
 
 </body>
