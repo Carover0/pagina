@@ -215,43 +215,6 @@
             background: rgba(255, 255, 255, 0.05);
         }
 
-        .card-with-image {
-            display: flex;
-            flex-direction: row-reverse;
-            align-items: stretch;
-            gap: 20px;
-        }
-
-        .card-content {
-            flex: 1;
-            min-width: 0;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .card-image-box {
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 180px;
-        }
-
-        .card-image-box img {
-            width: 100%;
-            height: auto;
-            max-height: 290px;
-            object-fit: contain;
-            opacity: 0.8;
-            filter: drop-shadow(0 0 20px rgba(160, 68, 255, 0.2));
-            transition: opacity 0.3s, filter 0.3s;
-        }
-
-        .card-image-box img:hover {
-            opacity: 1;
-            filter: drop-shadow(0 0 30px rgba(160, 68, 255, 0.4));
-        }
-
         .card-title {
             color: #4a443a;
             font-size: 10px;
@@ -465,21 +428,6 @@
             .info-bar { flex-direction: column; align-items: flex-start; gap: 4px; }
             .cards { grid-template-columns: 1fr; gap: 12px; }
             .card { padding: 14px 16px; }
-            
-            .card-with-image {
-                flex-direction: column-reverse;
-                align-items: stretch;
-            }
-            .card-image-box {
-                width: 100%;
-                margin-top: 16px;
-                justify-content: center;
-            }
-            .card-image-box img {
-                max-height: 180px;
-                width: auto;
-            }
-
             .card-item .value { font-size: 11px; }
             .utxo-section { padding: 14px 16px; }
             .utxo-item { font-size: 11px; gap: 2px 8px; }
@@ -506,7 +454,6 @@
             .card-item { flex-direction: column; align-items: flex-start; gap: 2px; }
             .card-item .label { font-size: 9px; }
             .card-item .value { font-size: 11px; text-align: left; width: 100%; }
-            .card-image-box img { max-height: 140px; }
             .utxo-section { padding: 12px 14px; }
             .utxo-section-title { font-size: 9px; }
             .utxo-item { font-size: 10px; gap: 1px 6px; }
@@ -571,20 +518,15 @@
 
             <div class="cards">
 
-                <div class="card card-with-image">
-                    <div class="card-content">
-                        <div class="card-title" data-i18n="stakers.card.summary">Cold Staking · Resumen</div>
-                        <div class="card-item"><span class="label" data-i18n="stakers.label.utxos">UTXOS FRÍOS</span><span class="value" id="cs-utxos">---</span></div>
-                        <div class="card-item"><span class="label" data-i18n="stakers.label.total">TOTAL DELEGADO</span><span class="value violet" id="cs-total">---</span></div>
-                        <div class="card-item"><span class="label" data-i18n="stakers.label.confirms">CONFIRMACIONES</span><span class="value" id="cs-confirms">---</span></div>
-                        <div class="card-item"><span class="label" data-i18n="stakers.label.whitelist">WHITELISTED</span><span class="value" id="cs-whitelist">---</span></div>
-                        <div class="card-item"><span class="label" data-i18n="stakers.label.status">ESTADO STAKE</span><span class="value" id="cs-staking-status">---</span></div>
-                        <div class="card-item"><span class="label" data-i18n="stakers.label.balance">BALANCE LOCAL</span><span class="value violet" id="cs-local-balance">---</span></div>
-                        <div class="card-item"><span class="label" data-i18n="stakers.label.last_attempt">ÚLTIMO INTENTO</span><span class="value mono" id="cs-last-attempt">---</span></div>
-                    </div>
-                    <div class="card-image-box">
-                        <img src="assets/piv3.png" alt="PIVX">
-                    </div>
+                <div class="card">
+                    <div class="card-title" data-i18n="stakers.card.summary">Cold Staking · Resumen</div>
+                    <div class="card-item"><span class="label" data-i18n="stakers.label.utxos">UTXOS FRÍOS</span><span class="value" id="cs-utxos">---</span></div>
+                    <div class="card-item"><span class="label" data-i18n="stakers.label.total">TOTAL DELEGADO</span><span class="value violet" id="cs-total">---</span></div>
+                    <div class="card-item"><span class="label" data-i18n="stakers.label.confirms">CONFIRMACIONES</span><span class="value" id="cs-confirms">---</span></div>
+                    <div class="card-item"><span class="label" data-i18n="stakers.label.whitelist">WHITELISTED</span><span class="value" id="cs-whitelist">---</span></div>
+                    <div class="card-item"><span class="label" data-i18n="stakers.label.status">ESTADO STAKE</span><span class="value" id="cs-staking-status">---</span></div>
+                    <div class="card-item"><span class="label" data-i18n="stakers.label.balance">BALANCE LOCAL</span><span class="value violet" id="cs-local-balance">---</span></div>
+                    <div class="card-item"><span class="label" data-i18n="stakers.label.last_attempt">ÚLTIMO INTENTO</span><span class="value mono" id="cs-last-attempt">---</span></div>
                 </div>
 
             </div>
