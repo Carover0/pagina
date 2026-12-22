@@ -222,29 +222,6 @@
             width: 100%;
         }
 
-        .left-image-col {
-            flex-shrink: 0;
-            width: 280px;
-            display: flex;
-            justify-content: center;
-            padding-top: 20px;
-        }
-
-        .left-image-col img {
-            width: 100%;
-            height: auto;
-            max-height: 500px;
-            object-fit: contain;
-            opacity: 0.8;
-            filter: drop-shadow(0 0 30px rgba(155, 28, 46, 0.2));
-            transition: opacity 0.3s, filter 0.3s;
-        }
-
-        .left-image-col img:hover {
-            opacity: 1;
-            filter: drop-shadow(0 0 40px rgba(155, 28, 46, 0.4));
-        }
-
         .cards {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -411,15 +388,6 @@
                 flex-direction: column;
                 align-items: center;
             }
-            .left-image-col {
-                width: 100%;
-                padding-top: 0;
-                margin-bottom: 10px;
-            }
-            .left-image-col img {
-                max-height: 180px;
-                width: auto;
-            }
             .cards {
                 width: 100%;
             }
@@ -489,7 +457,6 @@
             .note { font-size: 10px; padding: 10px 12px; }
             .footer { font-size: 10px; }
             .footer-links a { font-size: 10px; }
-            .left-image-col img { max-height: 140px; }
         }
 
         @media (max-width: 360px) {
@@ -502,7 +469,6 @@
         @media (min-width: 1920px) {
             .app { max-width: 1600px; padding: 24px 40px; }
             .card-item .value { font-size: 13px; }
-            .left-image-col { width: 220px; }
         }
 
         .modal-overlay {
@@ -644,10 +610,6 @@
                     <span data-i18n="common.btn.sobre-firo">Red FIRO</span>
                 </a>
 
-                <a href="https://carover0.github.io/pagina/firo-merchants.html" target="_self" rel="noopener noreferrer" class="btn-blocks">
-                    <span data-i18n="common.btn.sobre-firo2">FIRO MAP</span>
-                </a>
-
                 <a href="https://carover0.github.io/pagina/firo-bloques.html" target="_self" class="btn-blocks">
                     <span data-i18n="common.btn.blocks">
                         <img src="assets/sparky3.png" alt="Sparky" class="icon">
@@ -665,10 +627,6 @@
             </div>
 
             <div class="content-layout">
-                
-                <div class="left-image-col">
-                    <img src="assets/firo10.png" alt="Firo">
-                </div>
 
                 <div class="cards">
 
