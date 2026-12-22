@@ -445,10 +445,10 @@
         display: block;
         width: auto;
         height: auto;
-        max-width: 350px;
+        max-width: 250px;
         max-height: 340px;
         object-fit: contain;
-        opacity: 0.35;
+        opacity: 0.20;
         filter: drop-shadow(0 0 24px rgba(160, 68, 255, 0.15));
         transition: opacity 0.3s, filter 0.3s;
     }
@@ -732,7 +732,7 @@
     <div id="output">
         <div class="placeholder">
             <div class="placeholder-logo">
-                <img src="assets/piv7.png" alt="PIVX">
+                <img src="assets/pivx.png" alt="PIVX">
             </div>
             <div data-i18n="explorer.placeholder_title">explorador de bloques PIVX</div>
             <div class="sub" data-i18n="explorer.placeholder_sub">bloque · transacción · dirección</div>
@@ -761,8 +761,8 @@ const PIV_ICON = (function() {
 
 const PLACEHOLDER_IMG = (function() {
     const path = window.location.pathname;
-    if (path.includes('/pagina/')) return '/pagina/assets/piv7.png';
-    return '/assets/piv7.png';
+    if (path.includes('/pagina/')) return '/pagina/assets/pivx.png';
+    return '/assets/pivx.png';
 })();
 
         let I18n = null;
