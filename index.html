@@ -207,7 +207,6 @@
 
         .donation-note { color: #5a5348; font-size: 12px; margin-top: 10px; padding: 10px 12px; background: rgba(255, 255, 255, 0.02); border-radius: 8px; border: 1px solid rgba(79, 70, 229, 0.04); text-align: center; }
 
-        /* ===== LAYOUT PRINCIPAL: 2 columnas ===== */
         .card-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -608,6 +607,88 @@
             .card-grid { gap: 24px; }
             .hero-banner { height: 420px; }
         }
+
+
+.bot-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(79, 70, 229, 0.05);
+}
+.bot-item:last-of-type { border-bottom: none; }
+
+.bot-icon {
+    width: 128px;
+    height: 128px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(79, 70, 229, 0.04);
+    border-radius: 14px;
+    border: 1px solid rgba(79, 70, 229, 0.1);
+    padding: 10px;
+}
+.bot-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 12px rgba(79, 70, 229, 0.25));
+    transition: transform 0.3s ease;
+}
+.bot-icon img:hover { transform: scale(1.05); }
+
+.bot-info { flex: 1; min-width: 0; }
+
+.bot-name {
+    color: var(--violet-soft);
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+.bot-desc {
+    color: #b0a897;
+    font-size: 13px;
+    line-height: 1.65;
+    margin-bottom: 8px;
+}
+
+.bot-link {
+    color: var(--teal);
+    font-size: 12px;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(0, 147, 147, 0.35);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+}
+.bot-link:hover {
+    color: #2dd4bf;
+    border-bottom-color: #2dd4bf;
+}
+
+#modal-bots .modal {
+    border: 3px solid rgba(129, 140, 248, 0.35);
+    box-shadow:
+        0 0 22px rgba(79, 70, 229, 0.25),
+        0 0 42px rgba(79, 70, 229, 0.12),
+        inset 0 0 28px rgba(79, 70, 229, 0.05);
+}
+
+@media (max-width: 768px) {
+    .bot-item { flex-direction: column; align-items: center; text-align: center; }
+    .bot-icon { width: 110px; height: 110px; }
+    .bot-link { display: inline-block; }
+}
+@media (max-width: 480px) {
+    .bot-item { gap: 12px; padding: 12px 0; }
+    .bot-icon { width: 90px; height: 90px; }
+    .bot-name { font-size: 14px; }
+    .bot-desc { font-size: 12px; }
+}
+
+
     </style>
 </head>
 <body>
@@ -741,9 +822,7 @@
                     <nav class="tron-nav-links">
                         <a href="https://carover0.github.io/pagina/texplorer">[TEXPLORER]</a>
                         <a href="https://carover0.github.io/pagina/cementerio">[CEMENTERIO DE ESTABLES]</a>
-                        <a href="https://t.me/tronenergia_bot">[BOT 01 - Energia]</a>
-                        <a href="https://t.me/ereseller_bot">[BOT 02 - Reseller]</a>
-                        <a href="https://t.me/tronenergyp2p_bot">[BOT 03 - Buyback]</a>
+			<a onclick="openModal('bots')" style="cursor:pointer;">[BOTS]</a>
 
                     </nav>
 
@@ -1007,6 +1086,63 @@
             </div>
         </div>
     </div>
+
+<div class="modal-overlay" id="modal-bots">
+    <div class="modal">
+        <button class="modal-close" onclick="closeModal('bots')">✕</button>
+        <div class="modal-title">
+            <span class="icon">🤖</span> BOTS TRON ENERGY
+        </div>
+        <div class="modal-body">
+
+            <div class="bot-item">
+                <div class="bot-icon">
+                    <img src="assets/01.png" alt="Bot 01">
+                </div>
+                <div class="bot-info">
+                    <div class="bot-name">BOT 01 · ENERGÍA</div>
+                    <div class="bot-desc">
+                        Vende energía TRON al instante. Elegís el paquete, pagás en TRX y la energía se delega automáticamente a tu wallet. Sin intermediarios, sin esperas.
+                    </div>
+                    <a class="bot-link" href="https://t.me/tronenergia_bot" target="_blank" rel="noopener">→ Abrir en Telegram</a>
+                </div>
+            </div>
+
+            <div class="bot-item">
+                <div class="bot-icon">
+                    <img src="assets/02.png" alt="Bot 02">
+                </div>
+                <div class="bot-info">
+                    <div class="bot-name">BOT 02 · RESELLER</div>
+                    <div class="bot-desc">
+                        Pensado para revendedores. Comprás energía a precio mayorista y la revendés con tu propio margen. Gestión de stock, precios y clientes desde el mismo bot.
+                    </div>
+                    <a class="bot-link" href="https://t.me/ereseller_bot" target="_blank" rel="noopener">→ Abrir en Telegram</a>
+                </div>
+            </div>
+
+            <div class="bot-item">
+                <div class="bot-icon">
+                    <img src="assets/03.png" alt="Bot 03">
+                </div>
+                <div class="bot-info">
+                    <div class="bot-name">BOT 03 · BUYBACK</div>
+                    <div class="bot-desc">
+                        Recompra de energía sobrante. Si te quedó energía sin usar, este bot la compra de vuelta y te devuelve TRX. Recuperás lo que ibas a perder.
+                    </div>
+                    <a class="bot-link" href="https://t.me/tronenergyp2p_bot" target="_blank" rel="noopener">→ Abrir en Telegram</a>
+                </div>
+            </div>
+
+            <div class="divider">
+                <span style="color:#3d3830;font-size:12px;">
+                    <span class="highlight">♥</span> Todos los bots corren sobre mi infraestructura · <span class="highlight">cΔrovΣr0</span>
+                </span>
+            </div>
+
+        </div>
+    </div>
+</div>
 
     <script>
         function openModal(type) {
