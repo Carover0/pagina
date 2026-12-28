@@ -1,4 +1,4 @@
-const CACHE = 'txeplorer v16';
+const CACHE = 'txeplorer v17';
 const PRECACHE = [
   './texplorer.html',
   './manifest.json',
