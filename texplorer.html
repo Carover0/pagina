@@ -1239,7 +1239,6 @@ async function renderTx(tx, info, scan){
     let list  = (tt.trc20 && tt.trc20.length) ? tt.trc20 : (tt.events || []);
     const trc10 = tt.trc10 || [];
 
-    // Enriquecer eventos sin metadata (fallback cuando TronScan rate-limita)
     list = await Promise.all(list.map(async (t) => {
       const hasMeta = t.symbol && t.decimals !== null && t.decimals !== undefined;
       if (hasMeta) return t;
@@ -1450,7 +1449,6 @@ async function renderTx(tx, info, scan){
   renderOutput(html);
 }
 
-// Estado de paginación por bloque (global)
 window._blockTxState = window._blockTxState || {};
 
 async function renderBlock(b){
@@ -1486,7 +1484,6 @@ async function renderBlockChunk(blockId, reset){
   const start = st.shown;
   const end = Math.min(txs.length, start + st.pageSize);
 
-  // Cabecera solo en reset
   if (reset) {
     let html = '';
     html += `<div class="cmd-line"><span class="tag">BLOQUE</span> #${number}</div>`;
@@ -1501,7 +1498,6 @@ async function renderBlockChunk(blockId, reset){
     renderOutput(html);
   }
 
-  // Renderizamos el lote [start, end)
   let chunkHtml = '';
   for (let i = start; i < end; i++) {
     const tx = txs[i];
@@ -1534,7 +1530,6 @@ async function renderBlockChunk(blockId, reset){
     </div>`;
   }
 
-  // Añadimos el lote al contenedor de lista (sin tocar el botón)
   const list = document.getElementById('blockTxList');
   if (list) {
     list.insertAdjacentHTML('beforeend', chunkHtml);
@@ -1542,7 +1537,6 @@ async function renderBlockChunk(blockId, reset){
 
   st.shown = end;
 
-  // Actualizamos SOLO el contenedor del botón
   const moreBox = document.getElementById('blockTxMore');
   if (moreBox) {
     const remaining = txs.length - st.shown;
@@ -1882,7 +1876,6 @@ document.getElementById('btnLatest').addEventListener('click', async e => {
     const n = d?.block;
     if (!n) return;
 
-    // resetea el ciclo del contador para que no dispare otro refresh en 1s
     nextRefreshAt = Date.now() + REFRESH_MS;
     paintRefresh('idle', REFRESH_MS);
 
@@ -1901,7 +1894,6 @@ document.getElementById('btnLatest').addEventListener('click', async e => {
   if (searchParam) {
     window.addEventListener('load', function(){
       setTimeout(async () => {
-        // Limpiamos el texto de la URL
         let query = searchParam.replace('contract ', '').replace(/\//g, ' ').trim();
         
         if (/^T[a-km-zA-HJ-NP-Z1-9]{33}$/.test(query)) {
