@@ -1450,29 +1450,67 @@ async function renderTx(tx, info, scan){
   renderOutput(html);
 }
 
+// Estado de paginación por bloque (global)
+window._blockTxState = window._blockTxState || {};
+
 async function renderBlock(b){
   const raw = b.block_header?.raw_data || {};
   const number = raw.number ?? b.number;
-  let html = `<div class="cmd-line"><span class="tag">BLOQUE</span> #${number}</div>`;
   const blockId = b.blockID || b.hash;
-  html += `<div class="row"><span class="key">BlockID</span><span class="val">${makeCmdLink(blockId, 'getblockbyhash ' + blockId)}</span></div>`;
-  if(raw.timestamp) html += `<div class="row"><span class="key">Fecha</span><span class="val">${new Date(raw.timestamp).toLocaleString()}</span></div>`;
-  if(raw.parentHash) html += `<div class="row"><span class="key">Parent</span><span class="val">${makeCmdLink(raw.parentHash, 'getblockbyhash ' + raw.parentHash)}</span></div>`;
-  if(raw.witness_address) html += `<div class="row"><span class="key">Witness</span><span class="val">${makeLink(raw.witness_address)}</span></div>`;
-  if(raw.version !== undefined) html += `<div class="row"><span class="key">Versión</span><span class="val">${raw.version}</span></div>`;
-
   const txs = b.transactions || [];
-  html += `<div class="divider"></div><div class="row"><span class="key">Transacciones</span><span class="val gold">${txs.length}</span></div>`;
 
-  const maxShow = 50;
-  for(let i=0;i<Math.min(txs.length,maxShow);i++){
+  window._blockTxState[blockId] = {
+    block: b,
+    number,
+    shown: 0,
+    pageSize: 50,
+  };
+
+  renderOutput(`<div class="cmd-line"><span class="tag">BLOQUE</span> #${number}</div>
+    <div class="row"><span class="key">Cargando transacciones…</span><span class="val"><span class="spinner"></span></span></div>`);
+
+  await renderBlockChunk(blockId, true);
+}
+
+async function renderBlockChunk(blockId, reset){
+  const st = window._blockTxState[blockId];
+  if (!st) { console.warn('renderBlockChunk: estado no encontrado para', blockId); return; }
+
+  const b = st.block;
+  const raw = b.block_header?.raw_data || {};
+  const number = st.number;
+  const txs = b.transactions || [];
+
+  if (reset) st.shown = 0;
+
+  const start = st.shown;
+  const end = Math.min(txs.length, start + st.pageSize);
+
+  // Cabecera solo en reset
+  if (reset) {
+    let html = '';
+    html += `<div class="cmd-line"><span class="tag">BLOQUE</span> #${number}</div>`;
+    html += `<div class="row"><span class="key">BlockID</span><span class="val">${makeCmdLink(blockId, 'getblockbyhash ' + blockId)}</span></div>`;
+    if(raw.timestamp) html += `<div class="row"><span class="key">Fecha</span><span class="val">${new Date(raw.timestamp).toLocaleString()}</span></div>`;
+    if(raw.parentHash) html += `<div class="row"><span class="key">Parent</span><span class="val">${makeCmdLink(raw.parentHash, 'getblockbyhash ' + raw.parentHash)}</span></div>`;
+    if(raw.witness_address) html += `<div class="row"><span class="key">Witness</span><span class="val">${makeLink(raw.witness_address)}</span></div>`;
+    if(raw.version !== undefined) html += `<div class="row"><span class="key">Versión</span><span class="val">${raw.version}</span></div>`;
+    html += `<div class="divider"></div><div class="row"><span class="key">Transacciones</span><span class="val gold">${txs.length}</span></div>`;
+    html += `<div id="blockTxList"></div>`;
+    html += `<div id="blockTxMore"></div>`;
+    renderOutput(html);
+  }
+
+  // Renderizamos el lote [start, end)
+  let chunkHtml = '';
+  for (let i = start; i < end; i++) {
     const tx = txs[i];
     const txid = tx.txID || tx.hash;
+
+    let chip = '', amountStr = '';
     const c = tx.raw_data?.contract?.[0];
     const type = c?.type || '—';
     const v = c?.parameter?.value || {};
-
-    let chip = '', amountStr = '';
 
     if (type === 'TriggerSmartContract' && v.contract_address) {
       const info = await trc20Info(v.contract_address);
@@ -1490,13 +1528,38 @@ async function renderBlock(b){
       chip = ' ' + tokenChip({ symbol: 'TRX', name: 'TRON', icon: 'https://static.tronscan.org/production/logo/trx.png' });
     }
 
-    html += `<div class="tx-item">
+    chunkHtml += `<div class="tx-item">
       <span class="txid-link" onclick="navigateTo('${encodeURIComponent(txid)}')">${escapeHtml(txid)}</span>${chip}
       <div class="tx-meta"><span>${escapeHtml(contractTypeLabel(type))}</span>${amountStr?`<span>${escapeHtml(amountStr)}</span>`:''}</div>
     </div>`;
   }
-  if(txs.length>maxShow) html += `<div style="color:#555;font-size:12px;">… y ${txs.length-maxShow} más</div>`;
-  renderOutput(html);
+
+  // Añadimos el lote al contenedor de lista (sin tocar el botón)
+  const list = document.getElementById('blockTxList');
+  if (list) {
+    list.insertAdjacentHTML('beforeend', chunkHtml);
+  }
+
+  st.shown = end;
+
+  // Actualizamos SOLO el contenedor del botón
+  const moreBox = document.getElementById('blockTxMore');
+  if (moreBox) {
+    const remaining = txs.length - st.shown;
+    if (remaining > 0) {
+      moreBox.innerHTML = `<div style="margin-top:8px;">
+        <button class="btn-blocks" id="blockTxMoreBtn">… y ${remaining} más · cargar</button>
+      </div>`;
+      const btn = document.getElementById('blockTxMoreBtn');
+      if (btn) {
+        btn.addEventListener('click', () => renderBlockChunk(blockId, false));
+      }
+    } else {
+      moreBox.innerHTML = st.shown > st.pageSize
+        ? `<div style="color:#555;font-size:12px;margin-top:8px;">— fin del bloque (${txs.length} tx) —</div>`
+        : '';
+    }
+  }
 }
 
 async function renderAccount(addr, acc, resources){
