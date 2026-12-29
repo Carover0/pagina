@@ -21,7 +21,7 @@
   --bg-input: #ffffff;
   --text-main: #000000;
   --text-muted: #5f5f5f;   
-  --text-dim:   #767676;   
+  --text-dim:   #6a6a6a;   
   --border: #e5e5e5;
   --border-strong: #dddddd;
   --border-muted: #eeeeee;
@@ -570,7 +570,7 @@ body[data-theme="dark"] .link-img { filter: none; }
   .brand h1 { font-size: 16px; }
   .brand h1 small { font-size: 9px; }
   .output-wrapper { padding: 12px 14px; }
-  .search-section input { padding: 8px 6px 8px 4px; font-size: 13px; }
+  .search-section input { padding: 8px 6px 8px 4px; font-size: 16px; }
   #output { font-size: 12px; }
   #output .tx-hero { font-size: 14px; padding: 10px 12px; }
   #output .section > .sec-body { padding: 10px 12px; }
@@ -618,6 +618,11 @@ body[data-theme="dark"] .link-img { filter: none; }
   .header-stats .stat { gap: 2px; }
   #output .row .key { min-width: 90px; font-size: 11px; }
   #output .row .val { font-size: 12px; }
+  #output .row .val { color: var(--text-main); word-break: break-all; overflow-wrap: anywhere; }
+  #output .param-table th, #output .param-table td {
+  text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border-muted);
+  vertical-align: top; word-break: break-all; overflow-wrap: anywhere;
+}
 }
 
 @media (max-width: 400px) {
@@ -658,7 +663,6 @@ body[data-theme="dark"] .link-img { filter: none; }
   #stat-refresh.flash { animation: none; }
 }
 
-
 #output .tx-item .token-badge { gap: 4px !important; }
 
 body:not([data-theme="dark"]) .info-modal .info-content h2,
@@ -673,6 +677,27 @@ body:not([data-theme="dark"]) .info-modal .info-feature-list li,
 body:not([data-theme="dark"]) .info-modal .info-content p {
   color: #333333 !important;
 }
+
+#output .section {
+  border-left: 2px solid transparent;
+  transition: border-left-color .2s;
+}
+#output .section:hover {
+  border-left-color: var(--border-strong);
+}
+#output .section.primary {
+  border-left-color: var(--accent);
+}
+
+.header-stats .stat:nth-child(1),
+.header-stats .stat:nth-child(3) { display: none; }
+.header-stats .stat:nth-child(2) { display: inline-flex; }
+
+body[data-theme="dark"] #themeIcon::before { content: "☀️"; }
+body:not([data-theme="dark"]) #themeIcon::before { content: "🌙"; }
+#themeIcon { font-size: 0; }
+#themeIcon::before { font-size: 13px; }
+
 </style>
 </head>
 <body>
@@ -707,7 +732,7 @@ body:not([data-theme="dark"]) .info-modal .info-content p {
   <div class="breadcrumb" id="breadcrumb"></div>
   <div class="search-section">
     <span class="prompt">►</span>
-    <input type="text" id="searchInput" placeholder="bloque · txid · dirección TRON" autofocus spellcheck="false">
+    <input type="text" id="searchInput" placeholder="ej: 68123456 · txid · T...dirección" autofocus spellcheck="false">
   </div>
 </div>
 
@@ -1239,6 +1264,7 @@ async function renderTx(tx, info, scan){
     let list  = (tt.trc20 && tt.trc20.length) ? tt.trc20 : (tt.events || []);
     const trc10 = tt.trc10 || [];
 
+    // Enriquecer eventos sin metadata (fallback cuando TronScan rate-limita)
     list = await Promise.all(list.map(async (t) => {
       const hasMeta = t.symbol && t.decimals !== null && t.decimals !== undefined;
       if (hasMeta) return t;
@@ -1449,6 +1475,7 @@ async function renderTx(tx, info, scan){
   renderOutput(html);
 }
 
+// Estado de paginación por bloque (global)
 window._blockTxState = window._blockTxState || {};
 
 async function renderBlock(b){
@@ -1484,6 +1511,7 @@ async function renderBlockChunk(blockId, reset){
   const start = st.shown;
   const end = Math.min(txs.length, start + st.pageSize);
 
+  // Cabecera solo en reset
   if (reset) {
     let html = '';
     html += `<div class="cmd-line"><span class="tag">BLOQUE</span> #${number}</div>`;
@@ -1498,6 +1526,7 @@ async function renderBlockChunk(blockId, reset){
     renderOutput(html);
   }
 
+  // Renderizamos el lote [start, end)
   let chunkHtml = '';
   for (let i = start; i < end; i++) {
     const tx = txs[i];
@@ -1530,6 +1559,7 @@ async function renderBlockChunk(blockId, reset){
     </div>`;
   }
 
+  // Añadimos el lote al contenedor de lista (sin tocar el botón)
   const list = document.getElementById('blockTxList');
   if (list) {
     list.insertAdjacentHTML('beforeend', chunkHtml);
@@ -1537,6 +1567,7 @@ async function renderBlockChunk(blockId, reset){
 
   st.shown = end;
 
+  // Actualizamos SOLO el contenedor del botón
   const moreBox = document.getElementById('blockTxMore');
   if (moreBox) {
     const remaining = txs.length - st.shown;
@@ -1876,6 +1907,7 @@ document.getElementById('btnLatest').addEventListener('click', async e => {
     const n = d?.block;
     if (!n) return;
 
+    // resetea el ciclo del contador para que no dispare otro refresh en 1s
     nextRefreshAt = Date.now() + REFRESH_MS;
     paintRefresh('idle', REFRESH_MS);
 
@@ -1894,6 +1926,7 @@ document.getElementById('btnLatest').addEventListener('click', async e => {
   if (searchParam) {
     window.addEventListener('load', function(){
       setTimeout(async () => {
+        // Limpiamos el texto de la URL
         let query = searchParam.replace('contract ', '').replace(/\//g, ' ').trim();
         
         if (/^T[a-km-zA-HJ-NP-Z1-9]{33}$/.test(query)) {
