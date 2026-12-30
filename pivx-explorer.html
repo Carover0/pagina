@@ -10,19 +10,15 @@
 
     html, body { overflow-x: hidden; }
 
-    body {
-        min-height: 100vh;
-        background: #0a080c;
-        background-image:
-            radial-gradient(ellipse at 30% 40%, rgba(160, 68, 255, 0.08) 0%, transparent 60%),
-            radial-gradient(ellipse at 70% 80%, rgba(160, 68, 255, 0.05) 0%, transparent 50%),
-            linear-gradient(160deg, #0a080c 0%, #161114 50%, #0d0b10 100%);
-        font-family: 'Lucida Console', 'Courier New', monospace;
-        color: #ece8e0;
-        display: flex;
-        align-items: flex-start;
-        justify-content: center;
-    }
+body {
+    min-height: 100vh;
+    background: #0a080c;
+    font-family: 'Lucida Console', 'Courier New', monospace;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
 
     .app {
         width: 100%;
@@ -441,23 +437,13 @@
         margin-bottom: 4px;
     }
 
-    #output .placeholder .placeholder-logo img {
-        display: block;
-        width: auto;
-        height: auto;
-        max-width: 250px;
-        max-height: 340px;
-        object-fit: contain;
-        opacity: 0.20;
-        filter: drop-shadow(0 0 24px rgba(160, 68, 255, 0.15));
-        transition: opacity 0.3s, filter 0.3s;
-    }
-
-    #output .placeholder .placeholder-logo img:hover {
-        opacity: 0.6;
-        filter: drop-shadow(0 0 32px rgba(160, 68, 255, 0.3));
-    }
-
+#output .placeholder .placeholder-logo img {
+    display: block;
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    opacity: 0.6;
+}
     #output .placeholder .sub {
         font-size: 13px;
         color: #2d2820;
